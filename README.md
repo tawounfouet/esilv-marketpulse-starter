@@ -475,3 +475,41 @@ This README intentionally does not display CI, security, release or license badg
 **Course:** MESIFI472326 - Python, Git, Linux  
 **School:** ESILV - A4  
 **Use case:** MarketPulse - Multi-Source Financial Market Data Dashboard
+
+## Team implementation
+
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Run the CLI:
+
+```bash
+python src/main.py
+```
+
+Run the dashboard:
+
+```bash
+python src/dashboard.py
+```
+
+Open http://127.0.0.1:8050.
+
+The default mode is Bloomberg APPROVED_SAMPLE.
+The Bloomberg LIVE Python hook is not implemented.
+
+Yahoo Finance can be used with:
+
+```bash
+python src/main.py Yahoo
+```
+
+Run snapshot tests:
+
+```bash
+python -m unittest discover -s tests -p "test_market_snapshot.py" -v
+```
+

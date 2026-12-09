@@ -1,6 +1,13 @@
 from dash import Dash, html, dcc
 import plotly.graph_objects as go
-from main import build_market_snapshot
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.main import build_market_snapshot
 
 s = build_market_snapshot()
 
