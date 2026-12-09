@@ -31,7 +31,7 @@ The final repository was cloned with GitHub Desktop into a new folder,
 a fresh virtual environment was created, the dependencies were installed,
 then python src/main.py and python src/dashboard.py were executed.
 
-Validated commit: <commit noté avec git log --oneline -1>
+Validated commit: 4492abe
 
 ## Evidence
 
