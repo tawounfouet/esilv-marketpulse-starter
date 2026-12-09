@@ -204,6 +204,33 @@ These are the two canonical CORE runtime commands.
 
 The instructor starter repository does not necessarily contain every later-stage student file on day one. Files appear progressively during the lab sequence.
 
+## Run MarketPulse
+
+From a clean clone, on Linux or Codespaces:
+
+```bash
+./scripts/run.sh            # install, run the checks, print the snapshot
+./scripts/run.sh dashboard  # same, then open http://127.0.0.1:8050
+```
+
+Manual run from the project root:
+
+```bash
+python -m pip install -r requirements.txt
+python src/main.py
+python src/dashboard.py
+```
+
+Checks (also run by GitHub Actions on every push):
+
+```bash
+python tests/validate_analytics.py
+python tests/validate_bloomberg_provider.py
+python tests/validate_snapshot_consistency.py   # TD12: CLI / Dash consistency
+python tests/validate_snapshot_min_dates.py     # TD11: refuse < 2 common dates
+python tests/validate_yahoo_provider.py   # needs internet, real Yahoo data
+```
+
 ## Installation
 
 The starter TD01-TD02 path uses only the Python standard library.
