@@ -47,7 +47,7 @@ flowchart TB
   A["Étudiant - navigateur ou VS Code"]
   A --> B["GitHub Codespaces - Python et Git distants"]
   A --> C["VS Code local - Windows ou macOS"]
-  A -. "Démo enseignant" .-> D["VPS Ubuntu - Python distant"]
+  A -.->|"Démo enseignant"| D["VPS Ubuntu - Python distant"]
   B --> E["GitHub - dépôts et commits partagés"]
   C --> E
   D --> E
