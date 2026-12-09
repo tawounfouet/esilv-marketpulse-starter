@@ -66,7 +66,7 @@ def create_base_100_figure(s, theme="dark", show_benchmark=True):
     return fig
 
 
-def render_header(s, theme):
+def render_header(s):
     return html.Div([
         html.H1("MarketPulse"),
         html.H3(
@@ -152,7 +152,7 @@ def create_app(snapshot=None):
 
     app.layout = html.Div([
         html.Div(
-            render_header(snapshot, "dark"),
+            render_header(snapshot),
             id="header-container"
         ),
 
@@ -186,7 +186,6 @@ def create_app(snapshot=None):
 
     @app.callback(
         Output("page", "style"),
-        Output("header-container", "children"),
         Output("kpi-container", "children"),
         Output("market-chart", "figure"),
         Output("theme-toggle-btn", "children"),
@@ -200,7 +199,6 @@ def create_app(snapshot=None):
 
         return (
             page_style(theme),
-            render_header(snapshot, theme),
             render_kpis(snapshot, theme),
             create_base_100_figure(snapshot, theme, show),
             "Dark Mode" if theme == "light" else "Light Mode",

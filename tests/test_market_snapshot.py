@@ -53,34 +53,27 @@ class TestMarketSnapshot(unittest.TestCase):
             build_market_snapshot("Unknown")
 
     def test_common_dates(self):
-        dates = [
-            "2026-11-18",
-            "2026-11-19",
-            "2026-11-20"
-        ]
-
+        dates = ["2026-11-18", "2026-11-19", "2026-11-20"]
         a = make_rows("AAPL", dates[:2], [100, 110])
 
-        for n in (0, 1, 2):
-            with self.subTest(common_dates=n):
-                b_dates = dates[:n] + dates[2:]
-                b = make_rows(
-                    "SP500",
-                    b_dates,
-                    [200 + 10*i for i in range(len(b_dates))]
-                )
+        cases = [
+            ([dates[2]], [200], 0),
+            ([dates[0], dates[2]], [200, 210], 1),
+            (dates, [200, 210, 220], 2)
+        ]
 
-                with patch("src.main.fetch_bloomberg_prices",
-                           side_effect=[a, b]):
+        for b_dates, prices, n in cases:
+            b = make_rows("SP500", b_dates, prices)
+
+            with self.subTest(common_dates=n):
+                with patch("src.main.fetch_bloomberg_prices", side_effect=[a, b]):
                     if n < 2:
                         with self.assertRaises(ValueError):
                             build_market_snapshot()
                     else:
                         s = build_market_snapshot()
                         self.check_snapshot(s)
-                        self.assertEqual(
-                            len(s["instrument_base_100"]), 2
-                        )
+                        self.assertEqual(len(s["instrument_base_100"]), 2)
 
 
 if __name__ == "__main__":
