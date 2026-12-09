@@ -4,9 +4,9 @@
 
 **GitHub Codespaces, VS Code local Windows/macOS, Python, Git et GitHub**  
 **Projet pédagogique :** MarketPulse
-**Source Google Docs illustrée :** https://docs.google.com/document/d/1_mKn_uzVV-VT-ZZlvO24f1y7uWzg7O459hmVEhSfvSE/edit  
+**Version Google Docs enrichie :** https://docs.google.com/document/d/1UxrB9FRf58bRflNR7SbcwM5wlrGjH579Grcn2uldpkY/edit  
 **Public :** A4 Ingénierie Financière - débutants  
-**Version :** 1.1 - 9 décembre 2026 - édition Markdown GitHub avec captures réelles  
+**Version :** 1.2 - 9 décembre 2026 - installation graphique détaillée Windows/macOS et alternatives CLI  
 **Statut :** support de préparation pédagogique, à valider sur les postes réels  
 **Périmètre :** CORE = Codespaces + VS Code local ; DEMO = VPS Ubuntu ; ADVANCED = cloud et Multipass dans des documents séparés.
 
