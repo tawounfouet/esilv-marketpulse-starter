@@ -477,7 +477,7 @@ Ne pas supprimer `.venv` sans avoir vérifié que les dépendances nécessaires 
 - Guide d'installation du cours : [Codespaces, VS Code local, Git et Python](GUIDE_ENVIRONNEMENT_CODESPACES_VSCODE_LOCAL.md)
 - [Rappel actif TD01-TD06](refresh/README.md)
 - [Dépannage Git/GitHub/Python](07_DEPANNAGE.md)
-- [Guide des dépendances MarketPulse](../docs/13_MARKETPULSE_LIBRARIES_AND_DEPENDENCIES.md)
+- [Liste réelle des dépendances déclarées dans le Starter](../requirements.txt)
 - [Python : documentation officielle de `venv`](https://docs.python.org/3/library/venv.html)
 - [Python Packaging User Guide : `venv` et `pip`](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/)
 - [pip : fichier de requirements](https://pip.pypa.io/en/stable/user_guide/#requirements-files)
