@@ -6,6 +6,18 @@ Séance IF5 du **vendredi 27 novembre 2026**, de **13h30 à 16h45** (pause 15h00
 
 > **Objectif :** organiser le travail d'une équipe de développeurs et construire progressivement MarketPulse. Nous réutilisons Git et GitHub pendant TD07 et TD08, au lieu de terminer Git avant de passer aux données financières.
 
+## Avant de commencer - Préparer son environnement (CORE)
+
+Le [guide complet Codespaces et VS Code local](GUIDE_ENVIRONNEMENT_CODESPACES_VSCODE_LOCAL.md) explique, **pas à pas sur Windows ou macOS**, comment vérifier Python et Git, installer les outils, configurer son identité Git, comprendre HTTPS/token puis SSH, créer un environnement Python `.venv` et effectuer un premier commit. Il comprend 16 captures d'interfaces réelles avec leurs sources et quatre schémas GitHub Mermaid.
+
+- **CORE étudiant :** Codespaces et VS Code local Windows/macOS. Aucun VPS ni compte cloud payant n'est nécessaire.
+- **DEMO enseignant :** VPS Ubuntu avec VS Code Remote-SSH, sans fournir de clés privées aux étudiants.
+- **ADVANCED :** autres fournisseurs cloud et Multipass dans des ressources séparées.
+
+**Guide complémentaire :** [Comprendre `venv` et `pip` : installation sans puis avec `requirements.txt`](GUIDE_ENVIRONNEMENT_VIRTUEL_PYTHON_VENV_PIP.md). Il explique l'isolation des dépendances, les commandes par terminal, le choix pédagogique de `venv`, la sélection de l'interpréteur VS Code et les corrections des erreurs courantes.
+
+Ce guide traite **l'environnement de travail**. Les Issues, Pull Requests, Code Reviews et merges appartiennent à l'atelier collaboratif présenté ci-dessous. Le **projet final MarketPulse** doit être créé dans un **nouveau dépôt par équipe**, sans fork du Starter, contrairement à certains TD guidés utilisant des forks.
+
 ## Rappel actif TD01-TD06 (13h30-13h50)
 
 Après un mois sans séance IF5, nous commençons par une **réactivation formative, non notée**, des fondations Linux, Python, Git et GitHub.
@@ -66,6 +78,8 @@ flowchart LR
 
 | Ressource | Usage |
 | --- | --- |
+| [Guide - Environnement Codespaces / VS Code](GUIDE_ENVIRONNEMENT_CODESPACES_VSCODE_LOCAL.md) | Préparation CORE Windows/macOS, Git, HTTPS/SSH et Python, avec captures réelles |
+| [Guide - Environnement virtuel Python `venv` + `pip`](GUIDE_ENVIRONNEMENT_VIRTUEL_PYTHON_VENV_PIP.md) | Isolation des packages, installation sans/avec `requirements.txt`, erreurs et preuves CORE |
 | [00 - Refresh TD01-TD06](refresh/README.md) | Bash/Python commentés, modèles mentaux et vérifications sans risque |
 | [01 - Issues et rôles](01_ISSUES_ET_ROLES.md) | Configurer les équipes et préparer une feature |
 | [02 - Branche, PR et Code Review](02_BRANCH_PR_CODE_REVIEW.md) | Réaliser et examiner une contribution |
