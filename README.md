@@ -512,3 +512,16 @@ Run snapshot tests:
 ```bash
 python -m unittest discover -s tests -p "test_market_snapshot.py" -v
 ```
+
+## Interactive dashboard
+
+The dashboard displays instrument and benchmark returns,
+relative performance and the actual common observation period.
+
+The user can switch between light and dark themes and hide
+or display the benchmark. These interactions do not trigger
+new data requests or change the financial indicators.
+
+Dashboard validation:
+
+    python -m unittest discover -s tests -p "test_dashboard.py" -v
