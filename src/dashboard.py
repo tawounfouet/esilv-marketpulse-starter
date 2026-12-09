@@ -63,14 +63,15 @@ THEMES = {
 
 
 
-def create_base_100_figure(snapshot, is_dark=True):
+def create_base_100_figure(snapshot, is_dark=True, show_benchmark=True):
     """
     Generate the Base 100 comparative chart for instrument and benchmark.
-    
+
     Args:
         snapshot (dict): Application snapshot from build_market_snapshot().
         is_dark (bool): When True, applies Dark Mode palette.
-        
+        show_benchmark (bool): When False, the benchmark line is hidden.
+
     Returns:
         go.Figure: Interactive Plotly figure.
     """
@@ -103,14 +104,15 @@ def create_base_100_figure(snapshot, is_dark=True):
     ))
 
     # Benchmark line
-    fig.add_trace(go.Scatter(
-        x=dates,
-        y=bm_values,
-        mode="lines+markers",
-        name=f"{bm_ticker} ({bm_name})",
-        line=dict(color=bm_color, width=2, dash="dash"),
-        marker=dict(size=5, color=bm_color),
-    ))
+    if show_benchmark:
+        fig.add_trace(go.Scatter(
+            x=dates,
+            y=bm_values,
+            mode="lines+markers",
+            name=f"{bm_ticker} ({bm_name})",
+            line=dict(color=bm_color, width=2, dash="dash"),
+            marker=dict(size=5, color=bm_color),
+        ))
 
     # Base 100 Reference Line
     fig.add_hline(
@@ -216,25 +218,37 @@ def render_header(snapshot, is_dark):
                     ),
                 ]
             ),
-            html.Button(
-                t["btn_text"],
-                id="theme-toggle-btn",
-                n_clicks=1,
-                style={
-                    "backgroundColor": t["btn_bg"],
-                    "color": t["btn_color"],
-                    "border": t["btn_border"],
-                    "padding": "10px 18px",
-                    "borderRadius": "8px",
-                    "cursor": "pointer",
-                    "fontWeight": "600",
-                    "fontSize": "14px",
-                    "boxShadow": "0 2px 4px rgba(0,0,0,0.1)",
-                    "transition": "all 0.2s ease-in-out",
-                },
-            ),
         ],
     )
+
+
+def theme_button_style(is_dark):
+    t = THEMES["dark" if is_dark else "light"]
+    return {
+        "backgroundColor": t["btn_bg"],
+        "color": t["btn_color"],
+        "border": t["btn_border"],
+        "padding": "10px 18px",
+        "borderRadius": "8px",
+        "cursor": "pointer",
+        "fontWeight": "600",
+        "fontSize": "14px",
+        "boxShadow": "0 2px 4px rgba(0,0,0,0.1)",
+        "transition": "all 0.2s ease-in-out",
+    }
+
+
+def checklist_style(is_dark):
+    t = THEMES["dark" if is_dark else "light"]
+    return {"color": t["text_primary"], "fontSize": "14px", "fontWeight": "600"}
+
+
+def get_observed_period(snapshot):
+    """Return (number of common dates, first date, last date) from the snapshot."""
+    series = snapshot["instrument_base_100"]
+    if not series:
+        return 0, "-", "-"
+    return len(series), series[0]["date"], series[-1]["date"]
 
 
 def render_kpis(snapshot, is_dark):
@@ -246,6 +260,8 @@ def render_kpis(snapshot, is_dark):
     inst_color = "#38bdf8" if is_dark else "#2563eb"
     bm_color = "#f43f5e" if is_dark else "#dc2626"
     rel_color = "#4ade80" if rel_perf >= 0 else "#f87171"
+    period_color = "#a78bfa" if is_dark else "#7c3aed"
+    nb_dates, first_date, last_date = get_observed_period(snapshot)
 
     card_common = {
         "backgroundColor": t["card_bg"],
@@ -259,7 +275,7 @@ def render_kpis(snapshot, is_dark):
     return html.Div(
         style={
             "display": "grid",
-            "gridTemplateColumns": "repeat(auto-fit, minmax(280px, 1fr))",
+            "gridTemplateColumns": "repeat(auto-fit, minmax(240px, 1fr))",
             "gap": "22px",
             "marginBottom": "32px",
         },
@@ -305,6 +321,20 @@ def render_kpis(snapshot, is_dark):
                     html.Div("Arithmetic difference (percentage points)", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
                 ],
             ),
+
+            # KPI Observed period
+            html.Div(
+                style={**card_common, "borderLeft": f"5px solid {period_color}"},
+                children=[
+                    html.Div("OBSERVED PERIOD", style={"fontSize": "12px", "color": t["text_secondary"], "fontWeight": "700", "letterSpacing": "0.5px"}),
+                    html.H3(f"{first_date} → {last_date}", style={"margin": "8px 0 14px 0", "color": t["text_primary"], "fontSize": "18px"}),
+                    html.Div(
+                        f"{nb_dates}",
+                        style={"fontSize": "32px", "fontWeight": "800", "color": period_color},
+                    ),
+                    html.Div("Common trading dates", style={"fontSize": "12px", "color": t["text_muted"], "marginTop": "4px"}),
+                ],
+            ),
         ],
     )
 
@@ -330,6 +360,31 @@ def create_app():
                 style={"maxWidth": "1200px", "margin": "0 auto"},
                 children=[
                     html.Div(id="header-container", children=render_header(snapshot, is_dark=True)),
+                    html.Div(
+                        style={
+                            "display": "flex",
+                            "justifyContent": "space-between",
+                            "alignItems": "center",
+                            "marginBottom": "24px",
+                            "flexWrap": "wrap",
+                            "gap": "16px",
+                        },
+                        children=[
+                            dcc.Checklist(
+                                id="visible-series",
+                                options=[{"label": " Benchmark", "value": "benchmark"}],
+                                value=["benchmark"],
+                                style=checklist_style(True),
+                                labelStyle=checklist_style(True),
+                            ),
+                            html.Button(
+                                THEMES["dark"]["btn_text"],
+                                id="theme-toggle-btn",
+                                n_clicks=1,
+                                style=theme_button_style(True),
+                            ),
+                        ],
+                    ),
                     html.Div(id="kpis-container", children=render_kpis(snapshot, is_dark=True)),
                     html.Div(
                         id="chart-card",
@@ -360,11 +415,17 @@ def create_app():
         Output("kpis-container", "children"),
         Output("chart-card", "style"),
         Output("base-100-comparison-chart", "figure"),
+        Output("theme-toggle-btn", "children"),
+        Output("theme-toggle-btn", "style"),
+        Output("visible-series", "style"),
+        Output("visible-series", "labelStyle"),
         Input("theme-toggle-btn", "n_clicks"),
+        Input("visible-series", "value"),
         prevent_initial_call=True,
     )
-    def toggle_theme(n_clicks):
+    def update_dashboard(n_clicks, selected_values):
         is_dark = (n_clicks % 2 == 1)
+        show_benchmark = "benchmark" in (selected_values or [])
         t = THEMES["dark" if is_dark else "light"]
 
         page_style = {
@@ -387,9 +448,19 @@ def create_app():
             "transition": "all 0.3s ease",
         }
 
-        fig = create_base_100_figure(snapshot, is_dark=is_dark)
+        fig = create_base_100_figure(snapshot, is_dark=is_dark, show_benchmark=show_benchmark)
 
-        return page_style, header_ui, kpis_ui, chart_card_style, fig
+        return (
+            page_style,
+            header_ui,
+            kpis_ui,
+            chart_card_style,
+            fig,
+            t["btn_text"],
+            theme_button_style(is_dark),
+            checklist_style(is_dark),
+            checklist_style(is_dark),
+        )
 
     return app
 
