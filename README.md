@@ -227,6 +227,7 @@ Checks (also run by GitHub Actions on every push):
 python tests/validate_analytics.py
 python tests/validate_bloomberg_provider.py
 python tests/validate_snapshot_consistency.py   # TD12: CLI / Dash consistency
+python tests/validate_snapshot_min_dates.py     # TD11: refuse < 2 common dates
 python tests/validate_yahoo_provider.py   # needs internet, real Yahoo data
 ```
 
