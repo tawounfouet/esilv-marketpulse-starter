@@ -375,6 +375,7 @@ def create_app():
                                 options=[{"label": " Benchmark", "value": "benchmark"}],
                                 value=["benchmark"],
                                 style=checklist_style(True),
+                                labelStyle=checklist_style(True),
                             ),
                             html.Button(
                                 THEMES["dark"]["btn_text"],
@@ -417,6 +418,7 @@ def create_app():
         Output("theme-toggle-btn", "children"),
         Output("theme-toggle-btn", "style"),
         Output("visible-series", "style"),
+        Output("visible-series", "labelStyle"),
         Input("theme-toggle-btn", "n_clicks"),
         Input("visible-series", "value"),
         prevent_initial_call=True,
@@ -456,6 +458,7 @@ def create_app():
             fig,
             t["btn_text"],
             theme_button_style(is_dark),
+            checklist_style(is_dark),
             checklist_style(is_dark),
         )
 
