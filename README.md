@@ -525,3 +525,48 @@ new data requests or change the financial indicators.
 Dashboard validation:
 
     python -m unittest discover -s tests -p "test_dashboard.py" -v
+
+## Final release and reproducibility
+
+Clone the repository and create a fresh Python virtual environment.
+
+    python -m venv .venv
+
+Activate the environment on Windows with Git Bash:
+
+    source .venv/Scripts/activate
+
+On Linux:
+
+    source .venv/bin/activate
+
+Install the dependencies:
+
+    python -m pip install -r requirements.txt
+
+Run the CLI and dashboard:
+
+    python src/main.py
+    python src/dashboard.py
+
+The dashboard is available at http://127.0.0.1:8050.
+
+## Final validation
+
+    python -m tests.test_analytics
+    python -m tests.test_bloomberg_provider
+    python -m tests.test_bloomberg_modes
+    python -m tests.test_yahoo_provider
+    python -m tests.test_market_snapshot
+    python -m tests.test_dashboard
+
+Bloomberg APPROVED_SAMPLE is the default reproducible mode.
+The LIVE Python hook is not implemented and requires
+an authorized Bloomberg API environment.
+
+The CLI and dashboard share the same market snapshot.
+Changing the theme or benchmark visibility does not
+trigger new data acquisition.
+
+Individual contributions and evidence are documented
+in the GitHub pull requests and evidence directories.
