@@ -1,5 +1,5 @@
 # 01- create a directory
-mkdir evidence/manon-gay
+mkdir evidence/gaspard-le_cam 
 
 cd evidence/
 
@@ -13,9 +13,9 @@ cat td-03_linus.basics.sh
 
 cat data/sample/instruments.json
 
-cd evidence/manon_gay
+cd evidence/gaspard-le_cam 
 
-cp test_branch_manon.gay.txt td-02_manon_gay.txt
+cp test_branch_gaspard-le_cam .txt td-02_gaspard-le_cam.txt
 cd ..
 
-rm  test_branch_manon.gay.txt 
+rm  test_branch_gaspard-le_cam .txt 
