@@ -8,6 +8,8 @@ def index_by_date(prices):
     Returns:
         dict: Mapping of {date: observation_dict}.
     """
+    if not prices:
+        return {}
     return {row["date"]: row for row in prices}
 
 
