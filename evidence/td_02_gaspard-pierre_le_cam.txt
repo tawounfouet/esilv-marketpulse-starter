@@ -1,4 +1,4 @@
-@dmorabi ➜ /workspaces/esilv-marketpulse-g05-t06 (daniel-morabi) $ python src/main.py
+@Gaspou22300 ➜ /workspaces/esilv-marketpulse-g05-t06 (gaspard-le_cam) $ python src/main.py
 === MarketPulse ===
 
 Instrument
