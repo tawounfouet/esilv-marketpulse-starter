@@ -3,9 +3,6 @@ import csv
 import json
 import sys
 
-from pathlib import Path
-import sys
-
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -21,7 +18,7 @@ from src.providers.yahoo_provider import fetch_prices_for_ticker
 from src.providers.bloomberg_provider import fetch_bloomberg_prices
 
 
-DATA_DIR = Path(__file__).resolve().parents[1] / "data/sample"
+DATA_DIR = ROOT / "data/sample"
 
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
@@ -68,13 +65,13 @@ def build_market_snapshot(provider="Bloomberg"):
     instrument_prices = fetch(instrument["ticker"])
     benchmark_prices = fetch(benchmark["ticker"])
 
-    i, b = align_series(instrument_prices, benchmark_prices)
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
-    if len(i) < 2:
+    if len(aligned_instrument) < 2:
         raise ValueError("Not enough common dates")
 
-    ri = calculate_period_return(i)
-    rb = calculate_period_return(b)
+    ri = calculate_period_return(aligned_instrument)
+    rb = calculate_period_return(aligned_benchmark)
 
     return {
         "instrument": instrument,
@@ -84,12 +81,12 @@ def build_market_snapshot(provider="Bloomberg"):
         "interval": INTERVAL_LABEL,
         "instrument_prices": instrument_prices,
         "benchmark_prices": benchmark_prices,
-        "common_dates": [row["date"] for row in i],
+        "common_dates": [row["date"] for row in aligned_instrument],
         "instrument_return": ri,
         "benchmark_return": rb,
         "relative_performance": calculate_relative_performance(ri, rb),
-        "instrument_base_100": calculate_base_100(i),
-        "benchmark_base_100": calculate_base_100(b)
+        "instrument_base_100": calculate_base_100(aligned_instrument),
+        "benchmark_base_100": calculate_base_100(aligned_benchmark)
     }
 
 
