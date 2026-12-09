@@ -13,5 +13,6 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python tests/validate_analytics.py
       - run: python tests/validate_bloomberg_provider.py
+      - run: python tests/validate_snapshot_consistency.py
       - run: python src/main.py
       - run: python -c "from src.dashboard import create_app; create_app(); print('dashboard OK')"
