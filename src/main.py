@@ -24,6 +24,7 @@ DATA_DIR = ROOT_DIR / "data" / "sample"
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 PROVIDER_LABEL = "Bloomberg stage - APPROVED_SAMPLE"
+MIN_COMMON_DATES = 2
 
 
 def load_instruments():
@@ -46,6 +47,14 @@ def build_market_snapshot(provider_mode="APPROVED_SAMPLE"):
     raw_benchmark = fetch_bloomberg_prices(benchmark["ticker"], mode=provider_mode)
 
     aligned_instrument, aligned_benchmark = align_series(raw_instrument, raw_benchmark)
+
+    # A return needs a start and an end point: refuse fewer than 2 common dates.
+    common_dates = len(aligned_instrument)
+    if common_dates < MIN_COMMON_DATES:
+        raise ValueError(
+            f"Cannot compare {instrument['ticker']} with {benchmark['ticker']}: "
+            f"{common_dates} common date(s), at least {MIN_COMMON_DATES} required."
+        )
 
     instrument_return = calculate_period_return(aligned_instrument)
     benchmark_return = calculate_period_return(aligned_benchmark)
