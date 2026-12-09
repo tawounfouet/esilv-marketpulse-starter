@@ -226,6 +226,7 @@ Checks (also run by GitHub Actions on every push):
 ```bash
 python tests/validate_analytics.py
 python tests/validate_bloomberg_provider.py
+python tests/validate_snapshot_consistency.py   # TD12: CLI / Dash consistency
 python tests/validate_yahoo_provider.py   # needs internet, real Yahoo data
 ```
 
