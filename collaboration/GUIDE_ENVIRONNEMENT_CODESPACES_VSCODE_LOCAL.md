@@ -230,13 +230,15 @@ Le commit peut échouer si l'identité Git n'est pas encore configurée. Dans ce
 
 ## 03. Installer VS Code, Git et Python sur Windows ou macOS (CORE)
 
+> **Parcours principal : installation graphique.** Pour chaque logiciel, nous commençons sur son site officiel, choisissons le système d'exploitation et téléchargeons le programme. L'installation par ligne de commande est **facultative** et présentée après le parcours graphique. Les étudiants sur PC administré par l'ESILV ne doivent jamais contourner les règles de l'établissement : utiliser Codespaces en cas de blocage.
+
 ### Schéma 02 - Choisir son environnement
 
 ```mermaid
 flowchart LR
   A{"Quel est votre poste ?"}
-  A -->|"Windows"| B["PowerShell ou Git Bash"]
-  A -->|"macOS"| C["Terminal zsh"]
+  A -->|"Windows"| B["Télécharger .exe / .msix"]
+  A -->|"macOS"| C["Télécharger .dmg / .pkg ou outils Apple"]
   B --> D["VS Code + Git + Python locaux"]
   C --> D
   A -->|"Installation bloquée"| E["Codespaces dans le navigateur"]
@@ -246,34 +248,124 @@ flowchart LR
   class B,C,D,E,F core
 ```
 
-*Schéma original ESILV IF5 : identifier le terminal avant de copier une commande.*
+*Schéma original ESILV IF5 : choisir la méthode et les installateurs adaptés à son poste. L'image d'un installateur peut varier selon sa version.*
 
+### 03.0. Comprendre les trois logiciels avant de les installer
 
-### 03.1. Parcours Windows - installations officielles
+| Outil | Rôle | Usage dans MarketPulse | Ce qu'il ne fait PAS |
+| --- | --- | --- | --- |
+| **Visual Studio Code (VS Code)** | Éditeur de code : ouvrir des dossiers, écrire et modifier des fichiers, afficher un terminal, travailler avec les extensions et Git. | Éditer `marketpulse_smoke.py`, `src/main.py`, naviguer dans `data/`, lancer un terminal, consulter les changements. | VS Code n'est **pas l'interpréteur Python** : installer l'éditeur ne suffit pas pour exécuter un `.py`. |
+| **Git** | Logiciel de gestion de versions installé sur la machine : suivre les modifications, créer des commits, branches et gérer `origin`. | `git clone`, `git status`, `git add`, `git commit`, `git push` ; isoler une fonctionnalité avant sa PR. | Git n'est **pas GitHub** : Git peut fonctionner hors ligne ; GitHub héberge le dépôt distant. |
+| **Python 3** | Interpréteur : lit et exécute les programmes `.py` ; `pip` gère des dépendances ; `venv` isole le projet. | Exécuter le test MarketPulse et les programmes d'analyse sur CSV/JSON. | Installer Python ne crée pas un dépôt Git, ne fournit pas GitHub et ne remplace pas VS Code. |
+
+**Modèle mental :** VS Code = l'atelier dans lequel on écrit ; Python = le moteur qui exécute le programme ; Git = l'historique du travail ; GitHub = le lieu où l'on partage cet historique. L'**extension Python (Microsoft)** donne à VS Code des fonctions Python, mais n'installe pas à elle seule l'interpréteur Python.
+
+**Avant toute installation :** ouvrir un terminal, noter les outils déjà disponibles et **ne réinstaller que ce qui manque** (voir le chapitre 01). Ne pas installer plusieurs gestionnaires Python sans raison.
+
+### 03.1. Parcours Windows - sites officiels et installateurs graphiques (CORE)
+
+**Machine :** Windows 10/11, navigateur, Explorateur de fichiers, puis PowerShell ou Git Bash. Pour les téléchargements, utiliser les sites indiqués ci-dessous, pas des miroirs publicitaires.
+
+#### 03.1.1. Installer Visual Studio Code depuis son site
+
+**Pourquoi ?** Disposer d'un éditeur commun pour les fichiers Python et la collaboration Git.
+
+1. Ouvrir **[https://code.visualstudio.com/download](https://code.visualstudio.com/download)**.
+2. Repérer le panneau **Windows**. Choisir la version **Stable, User Installer** correspondant à l'architecture du PC (généralement `x64`, `Arm64` sur certains appareils). Le **User Setup** est recommandé dans la documentation Microsoft car il ne nécessite normalement pas de privilèges administrateur.
+3. Télécharger l'installateur `VSCodeUserSetup-...exe` depuis Microsoft.
+4. Dans **Téléchargements**, double-cliquer sur le fichier. Vérifier l'éditeur **Microsoft Corporation** lorsque Windows affiche un contrôle de sécurité.
+5. Suivre l'assistant d'installation et conserver les options adaptées. Au panneau des tâches supplémentaires, **activer « Add to PATH »** et, si souhaité, « Open with Code ». Ne pas activer automatiquement des fonctions ou abonnements d'IA non requis par le TD.
+6. Lancer **Visual Studio Code** depuis le menu Démarrer. Rouvrir PowerShell et contrôler :
+
+```powershell
+code --version
+```
+
+![Capture 17 - Option Add to PATH de l'installateur VS Code pour Windows](https://www.guide2wsl.com/resources/vscode_path.png)
+
+*Capture 17 - Tâches additionnelles de VS Code sur Windows : ajouter `code` au PATH. [Source : Guide2WSL](https://www.guide2wsl.com/vscode/). Capture tierce, aspect susceptible d'évoluer.*
+
+**Résultat attendu :** VS Code s'ouvre et `code --version` affiche une version. **Si échec :** fermer puis rouvrir le terminal, ou utiliser l'ouverture graphique `File > Open Folder`. **Preuve :** l'application ouverte et la version (sans informations personnelles).
+
+#### 03.1.2. Installer Git et Git Bash depuis git-scm.com
+
+**Pourquoi ?** Tracer les changements et pouvoir utiliser Git depuis un terminal Windows.
+
+1. Ouvrir **[https://git-scm.com/downloads](https://git-scm.com/downloads)** puis choisir **Windows**.
+2. Télécharger le **Git for Windows Setup** adapté à votre architecture (`x64` le plus souvent, `ARM64` uniquement si votre PC l'utilise). Choisir l'installateur, pas la version portable pour ce premier TD.
+3. Double-cliquer sur le fichier téléchargé et suivre l'assistant **Git Setup**. Conserver les réglages standards si vous ne comprenez pas une option.
+4. Dans **Select Components**, garder **Git Bash**, ainsi que l'intégration « Open Git Bash here » lorsque proposée. Il n'est pas nécessaire d'installer un deuxième programme « Git Bash ».
+5. Dans **Adjusting your PATH environment**, garder l'option recommandée permettant d'utiliser Git depuis la ligne de commande et les logiciels tiers. **Éviter** l'option qui ajoute toutes les commandes Unix à l'invite Windows, car cela peut créer des collisions.
+6. Terminer l'installation, chercher **Git Bash** dans le menu Démarrer, puis vérifier :
+
+```bash
+git --version
+pwd
+```
+
+![Capture 18 - Écran des composants de Git for Windows](https://mpuig.github.io/claude-code-workshop/_next/static/media/git-windows-components.fd6cb058.png)
+
+*Capture 18 - Composants de Git pour Windows, dont « Open Git Bash here ». [Source : atelier GitHub tiers](https://mpuig.github.io/claude-code-workshop/getting-started/install-windows).*
+
+![Capture 19 - Écran de configuration PATH de Git for Windows](https://it-life.net/_astro/git-windows-install_10.BeoRicaY_9OMRm.webp)
+
+*Capture 19 - Choisir l'option recommandée permettant d'utiliser Git depuis Git Bash, PowerShell et VS Code. [Source : IT Knowledge Life](https://it-life.net/blog/git-windows-install/).*
+
+**Résultat attendu :** une version Git et un terminal Git Bash fonctionnel. **Si échec :** ouvrir un nouveau terminal ; vérifier l'installation et le PATH sans modifier les variables système au hasard. **Preuve :** fenêtre Git Bash avec `git --version`.
+
+#### 03.1.3. Installer Python depuis python.org
+
+**Pourquoi ?** VS Code est un éditeur ; il faut aussi **un interpréteur Python** pour exécuter `marketpulse_smoke.py`.
+
+1. Ouvrir **[https://www.python.org/downloads/](https://www.python.org/downloads/)** puis la rubrique **Windows** ou **[Python Releases for Windows](https://www.python.org/downloads/windows/)**.
+2. Sur les versions récentes, sélectionner le **Python install manager** de la Python Software Foundation, généralement fourni en `.msix`. Le gestionnaire sert à installer ensuite une ou plusieurs versions de Python. **Attention :** un tutoriel ancien qui montre « Install Now / Add Python to PATH » utilise l'ancien installateur `.exe`, ce n'est pas forcément l'écran qui apparaît aujourd'hui.
+3. Dans **Téléchargements**, ouvrir le fichier reçu, vérifier l'éditeur **Python Software Foundation**, puis choisir **Install** / **Installer**.
+4. Démarrer Python depuis la commande proposée par l'installateur ou depuis le menu Démarrer ; le gestionnaire peut alors télécharger **l'interpréteur Python 3** lors de la première utilisation. Suivre les consignes affichées et attendre la fin de l'installation du runtime.
+5. Ouvrir **un nouveau PowerShell** et contrôler :
+
+```powershell
+py --version
+python --version
+py -m pip --version
+py list
+```
+
+Si aucun interpréteur n'est installé, exécuter `py install default` pour installer le Python par défaut (ou suivre la méthode indiquée par le gestionnaire). **Ne pas confondre** « gestionnaire installé » et « interpréteur prêt ». En cas de conflit entre le lanceur Python historique et le nouveau gestionnaire, consulter la documentation officielle au lieu de modifier manuellement tous les PATH.
+
+![Capture 20 - Installation du Python Install Manager sous Windows](https://assets.st-note.com/img/1768341282-04DahWtsLkxw9Cz1vfJOK8qy.png?width=1200)
+
+*Capture 20 - Exemple réel de la boîte de dialogue « Install Python Install Manager » (versions et texte variables). [Source : article technique illustré](https://note.com/maru_5251/n/n173a1c9623cb).*
+
+**Résultat attendu :** `py --version` ou `python --version` répond avec **Python 3** et `py -m pip --version` fonctionne. **Si échec :** vérifier `py list`, les alias Windows et le PATH ; ne pas installer plusieurs versions au hasard. **Preuve :** les versions Python et pip sans chemins personnels.
+
+**Source faisant autorité :** [Python - Using Python on Windows](https://docs.python.org/3/using/windows.html).
+
+#### 03.1.4. Installer l'extension Python dans VS Code
+
+1. Ouvrir VS Code.
+2. Ouvrir **Extensions** avec `Ctrl+Shift+X`, saisir **Python**.
+3. Choisir **Python**, éditeur **Microsoft** (identifiant `ms-python.python`), puis **Install**.
+4. Ouvrir un fichier `.py` ; dans la palette (`Ctrl+Shift+P`), chercher **Python: Select Interpreter** et sélectionner le Python 3 installé. La sélection du `.venv` de projet sera abordée au chapitre 07.
+
+![Capture 21 - Extension Python de Microsoft dans VS Code](https://user.oc-static.com/upload/2024/04/03/17121346233231_5.Extension-VS-Code.png)
+
+*Capture 21 - Identifier le nom de l'extension et son éditeur ; les nombres de téléchargements et l'interface ont évolué depuis la capture. [Source : OpenClassrooms](https://openclassrooms.com/courses/7168871-apprenez-les-bases-du-langage-python/8406021-installez-votre-environnement-python).*
+
+**Résultat attendu :** extension activée et commande `Python: Select Interpreter` disponible. **Erreur fréquente :** extension installée mais Python indisponible : revenir à l'étape 03.1.3.
+
+#### 03.1.5. Choisir le bon terminal Windows et valider
 
 ![Capture réelle 15 - Choisir Git Bash comme terminal dans VS Code sous Windows (illustration tierce, interface susceptible d'évoluer).](https://cdn-ak.f.st-hatena.com/images/fotolife/B/BioErrorLog/20260225/20260225132337.png)
 
-*Capture réelle 15 - Choisir Git Bash comme terminal dans VS Code sous Windows (illustration tierce, interface susceptible d'évoluer). [Source : BioErrorLog](https://en.bioerrorlog.work/entry/vscode-default-terminal-git-bash).*
-
+*Capture réelle 15 - Sélection du profil Git Bash dans VS Code. [Source : BioErrorLog](https://en.bioerrorlog.work/entry/vscode-default-terminal-git-bash).*
 
 ![Capture réelle 01 - Ouvrir le terminal intégré dans Visual Studio Code.](https://code.visualstudio.com/assets/docs/terminal/getting-started/open-terminal.png)
 
-*Capture réelle 01 - Ouvrir le terminal intégré dans Visual Studio Code. [Source : Microsoft](https://code.visualstudio.com/docs/terminal/getting-started).*
+*Capture réelle 01 - Ouvrir le terminal VS Code. [Source : Microsoft](https://code.visualstudio.com/docs/terminal/getting-started).*
 
+Dans VS Code, ouvrir **Terminal > New Terminal**, puis **Terminal > Select Default Profile > Git Bash** si ce profil est proposé. **PowerShell** reste le bon terminal pour les commandes explicitement données en PowerShell.
 
-**Pourquoi ?** Disposer des mêmes outils même lorsque l'on n'utilise pas Codespaces.
-
-**Machine :** Windows personnel, navigateur puis PowerShell / Git Bash.
-
-1. Installer **Visual Studio Code** depuis https://code.visualstudio.com/download .
-2. Installer **Git for Windows** depuis https://git-scm.com/downloads/win . Garder l'option Git Bash lorsque l'installateur la propose.
-3. Installer **Python 3** depuis https://www.python.org/downloads/windows/ ou selon la méthode officielle validée par l'IT de l'établissement.
-4. Ouvrir un **nouveau terminal** après les installations.
-5. Dans VS Code, installer l'extension **Python** publiée par Microsoft.
-6. Dans **Terminal > Select Default Profile**, choisir **Git Bash** pour les commandes Git/Linux des TD ; conserver PowerShell pour les instructions explicitement indiquées PowerShell.
-
-**WINDOWS / POWERSHELL** :
-
+**Windows / PowerShell :**
 ```powershell
 py --version
 py -m pip --version
@@ -282,45 +374,171 @@ code --version
 ssh -V
 ```
 
-**WINDOWS / GIT BASH** :
-
+**Windows / Git Bash :**
 ```bash
 pwd
 which git
 git --version
 python --version
-# Si python n'est pas reconnu, utiliser PowerShell puis py --version.
+# Si la commande python échoue, revenir au diagnostic PowerShell : py --version
 ```
 
-**Résultat attendu :** Git, Python 3 et VS Code répondent. **Dépannage :** `code` peut nécessiter un redémarrage du terminal ; des alias Windows Store peuvent perturber `python` ; ne pas modifier au hasard les variables système sur le PC de l'école. **Preuve :** capture des versions dans les terminaux correctement identifiés.
+**Preuves attendues :** capture des versions de Python, Git et VS Code, avec le nom du terminal visible, sans noms d'utilisateurs sensibles. **Si une installation est bloquée** sur un poste géré : poursuivre dans Codespaces.
 
-### 03.2. Parcours macOS - Intel et Apple Silicon
+#### 03.1.6. OPTIONAL - Installer par ligne de commande Windows
 
-![Capture réelle 16 - Exemple d'écran de documentation sur l'installation de VS Code sous macOS. Pour activer 'code' dans le PATH, suivre les instructions textuelles.](https://code.visualstudio.com/assets/docs/setup/mac/macos_install_copilot.png)
+Cette méthode **ne remplace pas** le parcours graphique pour les débutants. Elle nécessite le gestionnaire de paquets `winget` et, selon les politiques du poste, des autorisations. Lire les descriptions avant de valider.
 
-*Capture réelle 16 - Exemple d'écran de documentation sur l'installation de VS Code sous macOS. Pour activer 'code' dans le PATH, suivre les instructions textuelles. [Source : Microsoft](https://code.visualstudio.com/docs/setup/mac).*
+**Windows / PowerShell :**
+```powershell
+# Vérifier la disponibilité de winget
+winget --version
 
+# Installer VS Code (Microsoft), puis Git
+winget install --id Microsoft.VisualStudioCode -e --source winget
+winget install --id Git.Git -e --source winget
 
-**Pourquoi ?** Savoir quel Python et quel Git sont réellement utilisés sur le Mac.
+# Installer le Python install manager via Microsoft Store
+winget install 9NQ7512CXL7T
 
-**Machine :** macOS / Terminal (zsh).
+# Installer ensuite un interpreteur Python, si necessaire
+py install default
 
-1. Installer VS Code depuis https://code.visualstudio.com/download et ouvrir l'application.
-2. Contrôler `git --version`. Si Git est absent, suivre les instructions de Git ou les outils de ligne de commande Apple ; `xcode-select --install` peut être proposé selon le Mac.
-3. Installer Python 3 depuis https://www.python.org/downloads/macos/ si nécessaire.
-4. Installer l'extension Python officielle dans VS Code.
-5. Dans VS Code, exécuter **Shell Command: Install 'code' command in PATH** si `code .` ne fonctionne pas ; rouvrir le terminal.
+# Ouvrir un nouveau terminal, puis controler :
+code --version
+git --version
+py --version
+```
+
+Ne pas exécuter ces commandes si les logiciels sont déjà installés et fonctionnent. Le paquet `Git.Git` publié dans winget est **diffusé par un tiers** et peut ne pas être exactement au même niveau que le programme d'installation maintenu par Git for Windows. Le téléchargement depuis le site reste notre méthode de référence.
+
+### 03.2. Parcours macOS - Intel et Apple Silicon, installation graphique (CORE)
+
+**Machine :** Mac Intel (`x86_64`) ou Apple Silicon (`arm64`). Ouvrir **Terminal** pour contrôler `uname -m`, puis utiliser le navigateur et le Finder pour les installations.
+
+#### 03.2.1. Installer Visual Studio Code depuis son site
+
+1. Ouvrir **[https://code.visualstudio.com/download](https://code.visualstudio.com/download)**.
+2. Choisir **macOS** et le téléchargement Stable : `Universal`, ou la variante adaptée au processeur (**Apple silicon** ou **Intel**).
+3. Dans **Téléchargements**, double-cliquer sur l'image disque `.dmg`.
+4. Faire **glisser l'application Visual Studio Code.app dans le dossier Applications**. Attendre la fin de la copie.
+5. Ouvrir **Applications > Visual Studio Code**, puis fermer/éjecter l'image disque si elle est encore montée.
+
+![Capture 22 - Glisser VS Code dans Applications sur macOS](https://courses.spatialthoughts.com/images/common/vscode_mac3.png)
+
+*Capture 22 - Installation graphique de VS Code par glisser-déposer sur Mac. [Source : Spatial Thoughts](https://courses.spatialthoughts.com/install-vscode.html).*
+
+Pour ouvrir un dossier avec `code .`, dans VS Code utiliser `Cmd+Shift+P`, rechercher **Shell Command**, puis choisir l'action qui ajoute `code` au PATH. Si un choix d'installation **Copilot CLI** apparaît, sélectionner **No / Non** : il n'est pas nécessaire pour MarketPulse.
+
+![Capture réelle 16 - Commande shell dans les options VS Code sur macOS.](https://code.visualstudio.com/assets/docs/setup/mac/macos_install_copilot.png)
+
+*Capture réelle 16 - Exemple de documentation d'installation macOS. [Source : Microsoft](https://code.visualstudio.com/docs/setup/mac).*
+
+**Vérifier après ouverture d'un nouveau Terminal :**
+```bash
+code --version
+```
+
+#### 03.2.2. Installer Git sous macOS avec les outils Apple
+
+**Attention à une particularité importante :** [git-scm.com/downloads/mac](https://git-scm.com/downloads/mac) **ne propose plus de paquet `.dmg` graphique à jour et maintenu**. La page recommande les **Xcode Command Line Tools d'Apple**, Homebrew ou MacPorts. Il serait incorrect de présenter une ancienne image d'installateur Git macOS comme procédure officielle actuelle.
+
+**Procédure graphique recommandée :**
+1. Ouvrir le site **[Git - Install for macOS](https://git-scm.com/downloads/mac)** et lire le paragraphe **Xcode Command Line Tools**.
+2. Ouvrir **Terminal** et saisir `git --version`.
+3. Si macOS affiche « The git command requires the command line developer tools », choisir **Install / Installer** dans **la fenêtre Apple**, accepter les conditions puis attendre le téléchargement et l'installation.
+4. Si aucune fenêtre ne s'affiche et Git est absent, déclencher l'assistant d'installation Apple par `xcode-select --install`.
+5. Réouvrir Terminal et vérifier `git --version`.
+
+![Capture 23 - Demande d'installation des outils développeur Apple pour Git](https://media.jaranguda.com/2022/10/Screen-Shot-2022-10-13-at-10.58.27.png)
+
+*Capture 23 - Fenêtre réelle d'installation des Command Line Tools d'Apple. [Source : Jaranguda](https://jaranguda.com/macos-minta-install-git/). Le texte du dialogue dépend de macOS.*
+
+**Résultat attendu :** Git est exécutable. **Si échec :** vérifier les mises à jour macOS et les droits d'installation ; ne pas installer de vieux `.dmg` Git provenant de sites inconnus. **Preuve :** `git --version`.
+
+#### 03.2.3. Installer Python 3 depuis python.org, avec un paquet .pkg
+
+1. Ouvrir **[https://www.python.org/downloads/](https://www.python.org/downloads/)** puis choisir **macOS**.
+2. Choisir une version **stable de Python 3** compatible avec le Mac. Dans les fichiers proposés, sélectionner **macOS 64-bit universal2 installer (.pkg)** lorsque disponible : il convient aux Macs Intel et Apple Silicon compatibles.
+3. Vérifier que le téléchargement vient de `python.org`. Dans **Téléchargements**, double-cliquer sur le fichier `.pkg` signé/notarié par la **Python Software Foundation**.
+4. Suivre l'assistant macOS : **Continue / Continuer**, lire les conditions, **Agree / Accepter**, puis **Install / Installer**. Un mot de passe administrateur macOS peut être demandé.
+5. À la fin, lire les instructions de la version choisie. Lorsque le dossier `/Applications/Python 3.x/` contient **Install Certificates.command**, le lancer pour finaliser la configuration des certificats SSL indiquée par la documentation Python.
+6. Rouvrir le Terminal et contrôler `python3 --version` et `python3 -m pip --version`.
+
+![Capture 24 - Introduction de l'installateur officiel Python pour macOS](https://docs.python.org/3.15/_images/mac_installer_01_introduction.png)
+
+*Capture 24 - Écran d'introduction de l'installateur `.pkg` Python sous macOS. [Source : documentation officielle Python](https://docs.python.org/3.15/using/mac.html).*
+
+![Capture 25 - Choisir l'installation standard de Python sous macOS](https://docs.python.org/3.15/_images/mac_installer_04_installation_type.png)
+
+*Capture 25 - Choix de l'installation standard avant l'installation de Python. [Source : documentation officielle Python](https://docs.python.org/3.15/using/mac.html).*
+
+**Attention :** le Mac peut posséder un `python3` fourni par Apple ou Xcode. **Ne pas supprimer ni remplacer** ces fichiers système. Vérifier le Python réellement exécuté :
 
 ```bash
+command -v python3
+python3 --version
+python3 -m pip --version
+```
+
+**Résultat attendu :** Python 3 prêt pour MarketPulse. **Si échec :** vérifier le PATH, le fichier `.pkg` installé et la compatibilité macOS. **Preuve :** `python3 --version` et chemin d'interpréteur non sensible.
+
+#### 03.2.4. Installer l'extension Python et valider les outils sur Mac
+
+Ouvrir VS Code, `Cmd+Shift+X`, rechercher **Python** par **Microsoft**, l'installer puis sélectionner l'interpréteur avec **Python: Select Interpreter**. L'extension ne remplace pas l'installation `.pkg`.
+
+**macOS / Terminal zsh :**
+```bash
+sw_vers
 uname -m
 command -v git
 git --version
 command -v python3
 python3 --version
+python3 -m pip --version
 command -v code || true
+code --version
 ```
 
-**Résultat attendu :** Git et Python 3 disponibles, sans supposer que `python` seul fonctionne. **Dépannage :** si la commande `code` reste introuvable, utiliser **File > Open Folder** dans VS Code ; vérifier le shell actif. **Preuve :** versions et dossier de travail ouvert dans VS Code.
+**Résultat attendu :** VS Code, Git et Python répondent. Si `code` est introuvable, utiliser **File > Open Folder** ou réinstaller la commande shell depuis la palette VS Code, puis rouvrir Terminal.
+
+#### 03.2.5. OPTIONAL - Installer par ligne de commande macOS
+
+**Uniquement si Homebrew est déjà installé et autorisé.** Homebrew est un gestionnaire de paquets distinct ; il n'est pas nécessaire pour réussir le niveau CORE. Ne pas coller aveuglément une commande d'installation provenant d'un blog.
+
+```bash
+# Vérifier que Homebrew est déjà disponible
+brew --version
+
+# Installer les trois outils
+brew install git
+brew install python
+brew install --cask visual-studio-code
+
+# Vérifier les versions
+git --version
+python3 --version
+code --version
+```
+
+Autre option officielle Apple pour Git, qui lance **un assistant graphique** plutôt qu'une installation silencieuse :
+
+```bash
+xcode-select --install
+```
+
+Si Homebrew est absent, conserver le parcours graphique décrit plus haut. Une installation Python via Homebrew et une installation via `python.org` peuvent coexister, mais il faudra vérifier quel exécutable est utilisé (`command -v python3`).
+
+### 03.2.6. Ce que l'on doit retenir de l'installation
+
+- **Télécharger les logiciels sur le bon site** et sélectionner le bon OS / processeur.
+- **Identifier les fichiers reçus** : VS Code Windows `.exe`, Git Windows `.exe`, Python install manager Windows `.msix`, VS Code macOS `.dmg`, Python macOS `.pkg`.
+- **Git sous macOS est l'exception** : privilégier l'assistant Apple/Xcode Command Line Tools ou Homebrew ; ne pas chercher un ancien installeur `.dmg` non maintenu.
+- **Installer l'extension Python de Microsoft** après l'installation de VS Code et de l'interpréteur.
+- **Vérifier chaque installation dans un nouveau terminal**. Une icône dans le menu Démarrer/Applications n'est pas une preuve suffisante de disponibilité en ligne de commande.
+- **En cas de blocage de droits, revenir à Codespaces**, sans créer de serveur payant.
+
+
 
 ### 03.3. Cloner le dépôt pédagogique sur le poste local
 
