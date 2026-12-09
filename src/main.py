@@ -1,17 +1,24 @@
-﻿from pathlib import Path
+from pathlib import Path
 import csv
 import json
 import sys
 
-from analytics import (
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from src.analytics import (
     align_series,
     calculate_period_return,
     calculate_base_100,
     calculate_relative_performance
 )
 
-from providers.yahoo_provider import fetch_prices_for_ticker
-from providers.bloomberg_provider import fetch_bloomberg_prices
+from src.providers.yahoo_provider import fetch_prices_for_ticker
+from src.providers.bloomberg_provider import fetch_bloomberg_prices
 
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data/sample"
@@ -86,8 +93,7 @@ def build_market_snapshot(provider="Bloomberg"):
     }
 
 
-def main(provider="Bloomberg"):
-    s = build_market_snapshot(provider)
+def print_market_snapshot(s):
 
     print("=== MarketPulse ===")
 
@@ -118,6 +124,11 @@ def main(provider="Bloomberg"):
     print(f"Relative performance: {s['relative_performance']:.2f} pp")
     print(f"Instrument base 100: {s['instrument_base_100'][-1]['value']:.2f}")
     print(f"Benchmark base 100: {s['benchmark_base_100'][-1]['value']:.2f}")
+
+
+def main(provider="Bloomberg"):
+    snapshot = build_market_snapshot(provider)
+    print_market_snapshot(snapshot)
 
 
 if __name__ == "__main__":
