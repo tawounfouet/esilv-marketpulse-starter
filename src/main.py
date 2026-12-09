@@ -11,6 +11,14 @@ DATA_DIR = Path("data/sample")
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 
+ from analytics import {
+    calculate_relative_performance, 
+    calculate_base_100, 
+    calculate_period_return, 
+    align_series, 
+    index_by_date
+ }
+
 
 def load_instruments():
     with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
@@ -59,3 +67,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+ 
