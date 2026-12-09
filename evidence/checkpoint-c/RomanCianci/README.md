@@ -42,3 +42,8 @@ Validated commit: 87c37f250d4fecde53346a90b553c612b82777dc
 - 02_dash_dashboard.png
 - 03_final_pull_request.png
 - 04_reproducible_run.png
+
+## Post-release validation
+
+All tests were successfully executed again after the final
+TD12 release was merged into main (commit d0f5b8a).
