@@ -48,7 +48,6 @@ def build_market_snapshot(provider_mode="APPROVED_SAMPLE"):
 
     aligned_instrument, aligned_benchmark = align_series(raw_instrument, raw_benchmark)
 
-    # A return needs a start and an end point: refuse fewer than 2 common dates.
     common_dates = len(aligned_instrument)
     if common_dates < MIN_COMMON_DATES:
         raise ValueError(
