@@ -1,11 +1,47 @@
 TD06 — Revue de code
 Charles Boullay — @Tinmoiroine — G06-T04
 
-Ma pull request : https://github.com/eminboghos/G06-T04/pull/3
-Objet : ajouter un résumé de marché réutilisable et afficher les premières
-et dernières dates d’observation.
-Statut : fusionnée dans main.
+**1. Ma pull request**
+
+Lien : https://github.com/eminboghos/G06-T04/pull/3
+
+Objet : ajouter un résumé de marché réutilisable et afficher les premières et dernières dates d'observation.
+
+Branche : feature/market-summary-dates
+
+Statut : fusionnée dans main le 27/11/2026.
+
+Validation : exécution de python src/main.py.
+
 Capture : evidence/checkpoint-b/Tinmoiroine/01_pull_request.png
 
-Après publication de ma revue, ajouter ici son lien, le point technique
-vérifié et la suite donnée. La revue de ma PR par un pair reste à documenter.
+**2. Revue de code effectuée**
+
+Auteur de la PR : @eminboghos
+
+Pull request : https://github.com/eminboghos/G06-T04/pull/6
+
+Code analysé : https://github.com/eminboghos/G06-T04/pull/6/files
+
+Point technique vérifié : réutilisation des fonctions d'affichage et gestion des listes d'observations vides.
+
+Remarque : les fonctions get_first_date() et get_last_date() peuvent provoquer une IndexError lorsque la liste est vide.
+
+Amélioration proposée : ajouter une vérification préalable du contenu de la liste.
+
+Lien du commentaire de revue : À compléter après publication.
+
+Suite donnée : en attente du retour de l'auteur.
+
+**3. Revue de code reçue**
+
+Pull request : https://github.com/eminboghos/G06-T04/pull/3
+
+Lien de la revue reçue : À compléter.
+
+**4. Intégration du rendu TD06**
+
+Pull request du checkpoint B :
+https://github.com/eminboghos/G06-T04/pull/5
+
+Statut : fusionnée dans main le 10/12/2026.
