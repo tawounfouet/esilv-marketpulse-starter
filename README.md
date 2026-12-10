@@ -19,6 +19,81 @@
 
 > Acquire market data from several provider stages, normalize it to one canonical contract, compare one instrument with its benchmark, then expose the same application result through the terminal and a Dash dashboard.
 
+## Team release - esilv-marketpulse-g06-t05
+
+| Item | Value |
+|---|---|
+| Team | G06 - T05 |
+| Members | Benjamin Pecoraro, Hugo Pinheiro, Martin Pasquier, Sarah Percio |
+| Instrument | AAPL - Apple Inc. |
+| Benchmark | SP500 - S&P 500 |
+| Lookback / interval | 1 month / Daily |
+| Final provider | **Bloomberg stage - APPROVED_SAMPLE** |
+
+**Provider mode, stated honestly:** no instructor-approved Bloomberg LIVE environment was available.
+The final provider reads the instructor-approved fallback fixture
+`data/sample/bloomberg_reference_sample.json` through `src/providers/bloomberg_provider.py`.
+This is **not** live Bloomberg connectivity. The mapping contract is in
+[`docs/BLOOMBERG_FIELD_MAPPING.md`](docs/BLOOMBERG_FIELD_MAPPING.md).
+The Yahoo Finance provider (`src/providers/yahoo_provider.py`, TD08) is still available in the repository.
+
+### Architecture
+
+```text
+src/providers/bloomberg_provider.py   (AAPL US Equity / SPX Index -> canonical rows AAPL / SP500)
+        |
+        v
+src/analytics.py                      (align_series, period return, base 100, relative performance)
+        |
+        v
+src/main.py  build_market_snapshot()  (one shared application result)
+        |
+        +--> python src/main.py       terminal
+        +--> python src/dashboard.py  Dash dashboard (presentation only)
+```
+
+### Install and run
+
+Requirements: Python 3.10+ and `pip`. Run every command from the repository root.
+
+```bash
+git clone https://github.com/Vinsmoke88/esilv-marketpulse-g06-t05.git
+cd esilv-marketpulse-g06-t05
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+python src/main.py
+python src/dashboard.py              # then open http://127.0.0.1:8050/ (Ctrl+C to stop)
+```
+
+Expected terminal result with the APPROVED_SAMPLE fixture:
+
+```text
+Provider
+Bloomberg stage - APPROVED_SAMPLE
+Instrument return : +6.48%
+Benchmark return  : +2.15%
+AAPL vs SP500 : +4.33 percentage points
+```
+
+Optional unit tests (pytest is a development tool, not a runtime dependency):
+
+```bash
+python -m pip install pytest
+python -m pytest tests/test_analytics.py
+```
+
+### Environment constraints
+
+- Bloomberg LIVE requires the instructor-approved Bloomberg environment; it is not implemented and not needed for the clean run.
+- `tests/test_yahoo_provider.py` and the Yahoo provider need Internet access to Yahoo Finance.
+- In GitHub Codespaces, open the forwarded port 8050 (Ports tab) to see the dashboard.
+
+### Evidence
+
+Checkpoint evidence lives in `evidence/checkpoint-<a|b|c>/<github-username>/`
+(contract: [`docs/04_CHECKPOINTS_AND_EVIDENCE.md`](docs/04_CHECKPOINTS_AND_EVIDENCE.md)).
+
 ### ⚡ Languages and Tools
 
 <p align="center">
@@ -482,5 +557,7 @@ This README intentionally does not display CI, security, release or license badg
 Run the application from the project root:
 
 ```bash
+python -m pip install -r requirements.txt
 python src/main.py
+python src/dashboard.py
 ```
