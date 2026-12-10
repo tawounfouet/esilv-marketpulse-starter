@@ -28,8 +28,6 @@ Source : Local CSV.
 
 Résultat attendu : 21 observations pour chaque actif.
 
-Preuve : 01_terminal_python.png — Checkpoint A.
-
 Sortie de console : 
 /workspaces/G06-T04
 CONTRIBUTING.md  README.md  TEAM_TEMPLATE.md  collaboration  config  data  docs  evidence  notebooks  requirements.txt  src
