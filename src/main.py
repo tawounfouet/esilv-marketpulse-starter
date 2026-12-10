@@ -2,12 +2,18 @@ from pathlib import Path
 import csv
 import json
 
+from analytics import (
+    align_series,
+    calculate_base_100,
+    calculate_period_return,
+    calculate_relative_performance
+)
+
+from providers.bloomberg_provider import fetch_bloomberg_prices
 
 DATA_DIR = Path("data/sample")
 
-# These starter values mirror config/settings.yml.
-# settings.yml is a human-readable configuration contract in the CORE.
-# Parsing YAML is optional and is not required by the 18-hour lab sequence.
+
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 
