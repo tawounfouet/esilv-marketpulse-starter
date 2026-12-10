@@ -38,7 +38,7 @@ Git commands and references to my GitHub contributions.
 | TD09 | Bloomberg Introduction | [TD09.txt](TD09.txt) |
 | TD10 | Bloomberg Provider | [TD10.txt](TD10.txt) |
 | TD11 | Dash Dashboard | [TD11.txt](TD11.txt) |
-| TD12 | Integration and Release | Pending |
+| TD12 | Integration and Release | [TD12.txt](TD12.txt) |
 
 ## Assessment checkpoints
 
@@ -73,7 +73,11 @@ Covers TD09 to TD12.
 - Final application integration.
 - Reproducible execution.
 
-Status: In progress.
+[Access Checkpoint C](checkpoint-c-Boullay_Charles/)
+
+[Official Checkpoint C](../checkpoint-c/Tinmoiroine/)
+
+Status: Evidence prepared.
 
 ## Main GitHub contributions
 
@@ -84,6 +88,12 @@ Status: In progress.
 | [#7](https://github.com/eminboghos/G06-T04/pull/7) | TD10 Bloomberg execution evidence |
 | [#8](https://github.com/eminboghos/G06-T04/pull/8) | Individual evidence organization |
 | [#9](https://github.com/eminboghos/G06-T04/pull/9) | TD01–TD05 individual reports |
+| [#10](https://github.com/eminboghos/G06-T04/pull/10) | Team documentation |
+| [#11](https://github.com/eminboghos/G06-T04/pull/11) | Individual README |
+| [#12](https://github.com/eminboghos/G06-T04/pull/12) | Execution instructions |
+| [#13](https://github.com/eminboghos/G06-T04/pull/13) | Providers and shared snapshot |
+| [#15](https://github.com/eminboghos/G06-T04/pull/15) | TD11 Dash Dashboard |
+| [#17](https://github.com/eminboghos/G06-T04/pull/17) | TD12 Final Integration and Release |
 
 ## Technical skills
 
