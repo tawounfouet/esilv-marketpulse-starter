@@ -19,3 +19,6 @@ venv/
 # Generated data
 data/raw/
 data/processed/
+
+# Test cache
+.pytest_cache/
