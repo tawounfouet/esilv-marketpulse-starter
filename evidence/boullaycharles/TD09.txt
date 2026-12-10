@@ -1,0 +1,6 @@
+TD09 — Charles Boullay (@Tinmoiroine)
+Document de l’équipe : docs/BLOOMBERG_FIELD_MAPPING.md
+Mode : APPROVED_SAMPLE
+AAPL US Equity -> AAPL : 21 observations
+SPX Index -> SP500 : 21 observations
+OK : 42 lignes identiques à la référence.

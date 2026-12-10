@@ -1,0 +1,34 @@
+TD07 — Charles Boullay (@Tinmoiroine)
+Version exécutée : origin/feature/market-comparison
+$ python src/main.py
+=== MarketPulse ===
+Data source: Local CSV
+
+Market configuration
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+Period return : 6.48%
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+Period return : 2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100
+AAPL : 100.00 -> 106.48
+SP500 : 100.00 -> 102.15

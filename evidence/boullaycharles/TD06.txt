@@ -1,0 +1,12 @@
+TD06 — Revue de code
+Charles Boullay — @Tinmoiroine — G06-T04
+
+Ma pull request : https://github.com/eminboghos/G06-T04/pull/3
+Objet : ajouter un résumé de marché réutilisable et afficher les premières
+et dernières dates d’observation.
+Statut : fusionnée dans main.
+Capture : evidence/checkpoint-b/Tinmoiroine/01_pull_request.png
+
+Revue croisée : à compléter sur la PR ouverte d’un autre membre.
+Après publication de ma revue, ajouter ici son lien, le point technique
+vérifié et la suite donnée. La revue de ma PR par un pair reste à documenter.
