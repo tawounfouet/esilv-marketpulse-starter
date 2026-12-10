@@ -1,0 +1,32 @@
+TD05 — Remote Branch + Pull Request
+Emin Boghos — @eminboghos — G06-T04
+
+Modèle : 1 équipe = 1 fork partagé. Le dépôt d'équipe eminboghos/G06-T04 est "origin".
+
+Vérification de origin :
+$ git remote -v
+origin	https://github.com/eminboghos/G06-T04.git (fetch)
+origin	https://github.com/eminboghos/G06-T04.git (push)
+upstream	https://github.com/tawounfouet/esilv-marketpulse-starter.git (fetch)
+upstream	https://github.com/tawounfouet/esilv-marketpulse-starter.git (push)
+
+Branche locale vs branche distante :
+- eminboghos = branche locale.
+- origin/eminboghos = branche distante, créée par le push.
+- git push -u origin eminboghos : publie la branche et crée le
+  lien de suivi (tracking) ; les push suivants se font avec un simple git push.
+
+Pull Request :
+- Source : eminboghos
+- Cible : main du dépôt d'équipe (eminboghos/G06-T04), pas le dépôt du professeur.
+- Titre : feat: display market metadata
+- Description :
+  Changement : affiche le marché et la devise de l'instrument et du benchmark.
+  Raison : rendre visibles les métadonnées déjà présentes dans instruments.json.
+  Validation : python src/main.py affiche NASDAQ/USD pour AAPL et US/USD pour SP500,
+  21 observations pour chaque série.
+- Files changed : uniquement src/main.py (+2 lignes).
+- Lien : À compléter après ouverture de la PR.
+
+Pull Request précédente : https://github.com/eminboghos/G06-T04/pull/2
+(feature/analytics — module d'analyse quantitative, fusionnée).

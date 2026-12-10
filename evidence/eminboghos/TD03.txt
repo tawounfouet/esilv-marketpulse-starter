@@ -1,0 +1,41 @@
+TD03 — Git Local Workflow
+Emin Boghos — @eminboghos — G06-T04
+
+Modèle :
+working tree --(git add)--> staging area --(git commit)--> historique local
+
+- git status : état du dépôt (fichiers modifiés, indexés, non suivis).
+- git diff : modifications non indexées.
+- git add <fichier> : sélection précise de ce qui ira dans le prochain commit
+  (pas de "git add ." sans savoir ce qu'il inclut).
+- git diff --staged : modifications sélectionnées pour le commit.
+- git commit -m "<message>" : enregistrement avec un message qui décrit le changement.
+- git log --oneline : historique.
+- git show <id> : détail d'un commit.
+
+Identité Git : eminboghos (vérifiée avec git config user.name / user.email).
+
+Mes commits :
+- 4a693d4 — Linux Basics
+- a3cb3f2 — Linux navigation
+- 6ec6724 — Update td-03 script
+- 82295ed — modif main (branche feature/analytics)
+- e38c97e — feat: display market metadata (src/main.py)
+
+Ce que j'ai appris en pratique :
+- "git checkout -b -eminboghos" échoue : un nom de branche ne peut pas commencer par "-".
+- "git commit -n" n'est pas l'option du message : il faut "git commit -m".
+- "git add" sans argument n'ajoute rien.
+- Les premiers messages ("modif main", "Linux Basics") étaient trop vagues ;
+  j'utilise maintenant des messages du type "feat: display market metadata".
+
+Sortie de console :
+$ git show --stat e38c97e
+commit e38c97e
+Author: eminboghos
+Date:   Thu Dec 10 11:44:00 2026 +0000
+
+    feat: display market metadata
+
+ src/main.py | 2 ++
+ 1 file changed, 2 insertions(+)

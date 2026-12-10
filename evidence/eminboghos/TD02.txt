@@ -1,0 +1,73 @@
+TD02 — Python + CSV / JSON
+Emin Boghos — @eminboghos — G06-T04
+
+Objectif : lire, traiter et afficher les données financières locales de MarketPulse.
+
+Fichier Python :
+https://github.com/eminboghos/G06-T04/blob/main/src/main.py
+
+Fonctions utilisées :
+- load_instruments() : lecture du JSON avec json.load(), retourne un dictionnaire
+  contenant deux objets métier, "instrument" et "benchmark".
+- load_prices() : lecture du CSV avec csv.DictReader, retourne une liste de dictionnaires
+  (une ligne du CSV = un dictionnaire).
+- filter_prices() : sélection des observations d'un ticker (boucle + condition, écrite
+  en liste en compréhension).
+- get_first_close() / get_last_close() : premier et dernier cours de clôture, convertis en float.
+- get_first_date() / get_last_date() : première et dernière date d'observation.
+- display_market_summary() : une seule fonction d'affichage, réutilisée pour l'instrument
+  et pour le benchmark (même opération, données différentes).
+- main() : orchestration (chargement, filtrage, affichage).
+
+Point important : csv.DictReader renvoie toutes les valeurs sous forme de texte (str).
+Il faut donc convertir explicitement avec float() avant tout calcul ; on ne fait
+jamais d'opération arithmétique sur une chaîne de caractères.
+
+Résultats :
+
+AAPL :
+- Observations : 21
+- First close : 250.00 USD
+- Last close : 266.20 USD
+
+SP500 :
+- Observations : 21
+- First close : 6600.00
+- Last close : 6742.00
+
+Aucun calcul de rendement n'est fait à ce stade (introduit au TD07).
+
+Validation : python src/main.py
+
+Sortie de console :
+$ cat data/sample/instruments.json
+{
+  "instrument": {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "currency": "USD",
+    "market": "NASDAQ"
+  },
+  "benchmark": {
+    "ticker": "SP500",
+    "name": "S&P 500",
+    "currency": "USD",
+    "market": "US"
+  }
+}
+$ head -5 data/sample/prices.csv
+date,ticker,open,high,low,close,volume
+2026-09-01,AAPL,249.20,251.50,248.00,250.00,38000000
+2026-09-01,SP500,6592.00,6615.00,6580.00,6600.00,0
+2026-09-02,AAPL,250.80,252.80,249.60,251.30,39500000
+2026-09-02,SP500,6607.00,6627.00,6595.00,6612.00,0
+$ grep -n "^def " src/main.py
+15:def load_instruments():
+20:def load_prices():
+25:def filter_prices(prices, ticker):
+28:def get_first_date(prices):
+32:def get_last_date(prices):
+36:def get_first_close(prices):
+40:def get_last_close(prices):
+43:def display_market_summary(asset, prices, show_currency=True):
+57:def main():
