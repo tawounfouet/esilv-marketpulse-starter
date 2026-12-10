@@ -1,0 +1,65 @@
+TD01 — Bootstrap + Linux
+Emin Boghos — @eminboghos — G06-T04
+
+Dépôt : https://github.com/eminboghos/G06-T04
+Rôle : propriétaire du dépôt d'équipe (fork de tawounfouet/esilv-marketpulse-starter),
+ajout des coéquipiers comme collaborateurs.
+
+Environnement de développement : GitHub Codespaces (Linux), puis clone local.
+
+Commandes utilisées :
+- pwd : identification du répertoire courant.
+- ls, ls -la : exploration des fichiers du projet.
+- cd data, cd sample, cd ../.. : navigation dans l'arborescence.
+- cat data/sample/instruments.json : lecture des métadonnées JSON.
+- head data/sample/prices.csv : inspection du fichier CSV.
+- grep AAPL / grep SP500 : recherche des observations de chaque série.
+- grep -c : comptage des observations.
+- python --version et git --version : vérification de l'environnement.
+- python src/main.py : exécution de MarketPulse.
+
+
+Données utilisées :
+- data/sample/instruments.json : métadonnées (ticker, nom, devise, marché).
+- data/sample/prices.csv : observations quotidiennes (date, ticker, open, high, low, close, volume).
+
+Instrument : AAPL — Apple Inc.
+Benchmark : SP500 — S&P 500.
+Période : 1 mois. Fréquence : quotidienne. Source : Local CSV.
+
+Résultat : 21 observations pour AAPL et 21 pour SP500.
+Ces deux séries alignées sur les mêmes dates permettront de les comparer plus tard.
+
+Sortie de console :
+$ ls data/sample
+bloomberg_reference_expected.json
+bloomberg_reference_sample.json
+instruments.json
+prices.csv
+$ grep -c AAPL data/sample/prices.csv
+21
+$ grep -c SP500 data/sample/prices.csv
+21
+$ python src/main.py
+=== MarketPulse ===
+Data source: Local CSV
+
+Market configuration
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00

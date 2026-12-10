@@ -1,0 +1,41 @@
+
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: /tmp/tmp.j11hPd8YX2/.venv/bin/python -m pip install --upgrade pip
+TD08 — Charles Boullay (@Tinmoiroine)
+Version exécutée : origin/feature/yahoo-provider
+$ python src/main.py
+=== MarketPulse ===
+
+Provider
+Yahoo Finance via yfinance
+
+Market configuration
+Instrument : AAPL - Apple Inc.
+Benchmark  : SP500 - S&P 500
+Period     : 1 month
+Interval   : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-11-10
+Last date    : 2026-12-09
+First close  : 348.51 USD
+Last close   : 352.27 USD
+Period return : 1.08%
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-11-10
+Last date    : 2026-12-09
+First close  : 7520.93
+Last close   : 7258.07
+Period return : -3.50%
+
+Relative performance
+AAPL vs SP500 : +4.57 percentage points
+
+Base 100
+AAPL : 100.00 -> 101.08
+SP500 : 100.00 -> 96.50

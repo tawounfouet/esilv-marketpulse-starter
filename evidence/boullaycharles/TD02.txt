@@ -1,0 +1,89 @@
+TD02 — Python + CSV / JSON
+Charles Boullay — @Tinmoiroine — G06-T04
+
+Objectif : lire, traiter et afficher les données financières locales de MarketPulse.
+
+Fichier Python :
+https://github.com/eminboghos/G06-T04/blob/main/src/main.py
+
+Fonctions utilisées :
+- load_instruments() : lecture des métadonnées JSON.
+- load_prices() : lecture des observations CSV.
+- filter_prices() : sélection des observations par ticker.
+- get_first_close() : récupération du premier cours.
+- get_last_close() : récupération du dernier cours.
+- display_market_summary() : affichage réutilisable des données.
+- main() : organisation de l'exécution.
+
+Les valeurs numériques du CSV sont initialement des chaînes de caractères. La conversion float() permet de récupérer les cours sous forme numérique.
+
+Résultats attendus :
+
+AAPL :
+- Observations : 21
+- First close : 250.00 USD
+- Last close : 266.20 USD
+
+SP500 :
+- Observations : 21
+- First close : 6600.00
+- Last close : 6742.00
+
+Contribution personnelle : création d'un résumé de marché réutilisable, complété ensuite par les dates d'observation.
+
+Pull request : https://github.com/eminboghos/G06-T04/pull/3
+
+Validation : python src/main.py
+
+Sortie de Console : 
+{
+  "instrument": {
+    "ticker": "AAPL",
+    "name": "Apple Inc.",
+    "currency": "USD",
+    "market": "NASDAQ"
+  },
+  "benchmark": {
+    "ticker": "SP500",
+    "name": "S&P 500",
+    "currency": "USD",
+    "market": "US"
+  }
+}
+date,ticker,open,high,low,close,volume
+2026-09-01,AAPL,249.20,251.50,248.00,250.00,38000000
+2026-09-01,SP500,6592.00,6615.00,6580.00,6600.00,0
+2026-09-02,AAPL,250.80,252.80,249.60,251.30,39500000
+2026-09-02,SP500,6607.00,6627.00,6595.00,6612.00,0
+15:def load_instruments():
+20:def load_prices():
+25:def filter_prices(prices, ticker):
+28:def get_first_date(prices):
+32:def get_last_date(prices):
+36:def get_first_close(prices):
+40:def get_last_close(prices):
+43:def display_market_summary(asset, prices, show_currency=True):
+57:def main():
+=== MarketPulse ===
+Data source: Local CSV
+
+Market configuration
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+@Tinmoiroine ➜ /workspaces/G06-T04 (evidence/boullaycharles-td01-td05) $ 

@@ -1,0 +1,61 @@
+TD01 — Bootstrap + Linux
+Charles Boullay — @Tinmoiroine — G06-T04
+
+Dépôt : https://github.com/eminboghos/G06-T04
+
+Environnement de développement : GitHub Codespaces, Linux.
+
+Commandes utilisées :
+- pwd : identification du répertoire courant.
+- ls et ls -la : exploration des fichiers.
+- cd : navigation entre les répertoires.
+- cat : lecture du fichier JSON.
+- head : inspection du fichier CSV.
+- grep : recherche et comptage des observations.
+- python --version : vérification de Python.
+- git --version : vérification de Git.
+- python src/main.py : exécution de MarketPulse.
+
+Données utilisées :
+- data/sample/instruments.json
+- data/sample/prices.csv
+
+Instrument : AAPL — Apple Inc.
+Benchmark : SP500 — S&P 500.
+Période : 1 mois.
+Fréquence : quotidienne.
+Source : Local CSV.
+
+Résultat attendu : 21 observations pour chaque actif.
+
+Sortie de console : 
+/workspaces/G06-T04
+CONTRIBUTING.md  README.md  TEAM_TEMPLATE.md  collaboration  config  data  docs  evidence  notebooks  requirements.txt  src
+Python 3.14.2
+git version 2.56.0
+bloomberg_reference_expected.json  bloomberg_reference_sample.json  instruments.json  prices.csv
+21
+21
+=== MarketPulse ===
+Data source: Local CSV
+
+Market configuration
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+@Tinmoiroine ➜ /workspaces/G06-T04 (evidence/boullaycharles-td01-td05) $ 

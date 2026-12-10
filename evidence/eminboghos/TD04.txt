@@ -1,0 +1,65 @@
+TD04 — Branches + Merge
+Emin Boghos — @eminboghos — G06-T04
+
+Fonctionnalité : afficher les métadonnées de marché (marché et devise)
+de l'instrument et du benchmark, en réutilisant display_market_summary().
+
+Démarche :
+1. Mise à jour de ma branche eminboghos avec main :
+   git switch eminboghos, git merge origin/main
+2. Modification de src/main.py (2 lignes dans display_market_summary()).
+3. Vérification : git diff, python src/main.py.
+4. git add src/main.py, git diff --staged,
+   git commit -m "feat: display market metadata"
+5. Comparaison avec main : git diff main..eminboghos -- src/main.py
+6. Intégration dans main : par Pull Request depuis eminboghos (TD05/TD06).
+
+Conflit de fusion : il apparaît quand deux branches modifient la même zone d'un fichier.
+Git ne peut pas choisir ; il faut lire les deux versions entre les marqueurs
+<<<<<<<, ======= et >>>>>>>, garder le bon contenu, supprimer les marqueurs,
+puis git add et terminer la fusion.
+
+Sortie de console :
+$ git diff main..eminboghos -- src/main.py
+diff --git a/src/main.py b/src/main.py
+@@ def display_market_summary(asset, prices, show_currency=True):
+     print(f"{asset['ticker']} - {asset['name']}")
++    print(f"Market       : {asset['market']}")
++    print(f"Currency     : {asset['currency']}")
+     print(f"Observations : {len(prices)}")
+
+$ git log --oneline --graph --decorate -5
+* 0da7be2 (HEAD -> eminboghos) chore: remove Lucas Hoareau from team files and evidence
+* e38c97e feat: display market metadata
+*   db03cc1 Merge remote-tracking branch 'origin/main' into eminboghos
+|\  
+| *   2b4b5ff (origin/main, origin/HEAD, main) Merge pull request #11 from eminboghos/docs/boullaycharles-individual-readme
+| |\
+
+$ python src/main.py
+=== MarketPulse ===
+Data source: Local CSV
+
+Market configuration
+Period   : 1 month
+Interval : Daily
+
+Instrument
+AAPL - Apple Inc.
+Market       : NASDAQ
+Currency     : USD
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+
+Benchmark
+SP500 - S&P 500
+Market       : US
+Currency     : USD
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
