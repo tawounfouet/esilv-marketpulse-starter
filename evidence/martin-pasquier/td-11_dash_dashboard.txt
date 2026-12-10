@@ -1,0 +1,57 @@
+TD11 - Dash Dashboard - evidence (Martin Pasquier)
+Branch: feature/dash-dashboard
+Screenshot: evidence/martin-pasquier/td-11_dash_dashboard.png (http://127.0.0.1:8050/)
+
+$ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage - APPROVED_SAMPLE
+
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Period     : 1 month
+Interval   : Daily
+Common dates : 21 (2026-09-01 -> 2026-09-30)
+
+Performance
+Instrument return : +6.48%
+Benchmark return  : +2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100 (last value)
+AAPL : 106.48
+SP500 : 102.15
+
+$ python src/dashboard.py   (server log)
+Dash is running on http://127.0.0.1:8050/
+
+ * Serving Flask app 'dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8050
+Press CTRL+C to quit
+127.0.0.1 - - [10/Dec/2026 13:05:58] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:06:11] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:06:16] "GET / HTTP/1.1" 200 -
+
+Terminal vs dashboard comparison (Part 12)
+| Value                  | Terminal                          | Dashboard                         | Match? |
+|------------------------|-----------------------------------|-----------------------------------|--------|
+| provider               | Bloomberg stage - APPROVED_SAMPLE | Bloomberg stage - APPROVED_SAMPLE | yes    |
+| instrument / benchmark | AAPL - Apple Inc. / S&P 500       | AAPL - Apple Inc. / SP500 - S&P 500 | yes  |
+| lookback / interval    | 1 month / Daily                   | 1 month / Daily                   | yes    |
+| instrument return      | +6.48%                            | +6.48%                            | yes    |
+| benchmark return       | +2.15%                            | +2.15%                            | yes    |
+| relative performance   | +4.33 percentage points           | +4.33 pts                         | yes    |
+
+$ grep -n "fetch_\|calculate_\|/ first\|\* 100" src/dashboard.py   # isolation check, expected: no output
+(no output)
+
+$ python -m pip show dash plotly | grep -E "^(Name|Version)"
+Name: dash
+Version: 4.5.2
+Name: plotly
+Version: 7.2.0
