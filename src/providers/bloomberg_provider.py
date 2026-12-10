@@ -89,7 +89,6 @@ def fetch_bloomberg_prices(ticker, mode="APPROVED_SAMPLE"):
     if mode == "APPROVED_SAMPLE":
         return fetch_approved_sample_prices(provider_id)
     elif mode == "LIVE":
-        _raw = fetch_raw_bloomberg_history(provider_id)
-        raise NotImplementedError("Live mode not currently active.")
+        return fetch_raw_bloomberg_history(provider_id)
     else:
         raise ValueError(f"Unrecognized Bloomberg mode: {mode}")
