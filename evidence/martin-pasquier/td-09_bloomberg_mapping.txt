@@ -1,0 +1,53 @@
+TD09 - Bloomberg Introduction - evidence (Martin Pasquier)
+Branch: docs/bloomberg-mapping
+Access mode: APPROVED_SAMPLE - live connectivity: not demonstrated
+
+$ python -m json.tool data/sample/bloomberg_reference_sample.json | head -22
+{
+    "sample_kind": "instructor_approved_fallback_fixture",
+    "provider_stage": "bloomberg",
+    "access_mode": "approved_sample",
+    "is_live_bloomberg_output": false,
+    "provenance": "Illustrative teaching values reused from data/sample/prices.csv. Not certified Bloomberg historical observations.",
+    "schema_note": "observation_date/open_value/high_value/low_value/close_value/volume_value are teaching wrapper keys, not Bloomberg field mnemonics.",
+    "series": [
+        {
+            "role": "instrument",
+            "canonical_ticker": "AAPL",
+            "provider_identifier": "AAPL US Equity",
+            "observations": [
+                {
+                    "observation_date": "2026-09-01",
+                    "open_value": 249.2,
+                    "high_value": 251.5,
+                    "low_value": 248,
+                    "close_value": 250,
+                    "volume_value": 38000000
+                },
+                {
+
+$ inspection of both series (role / canonical / identifier / nb obs / dates / keys)
+instrument | AAPL | AAPL US Equity | 21 obs | 2026-09-01 -> 2026-09-30 | ['observation_date', 'open_value', 'high_value', 'low_value', 'close_value', 'volume_value']
+benchmark | SP500 | SPX Index | 21 obs | 2026-09-01 -> 2026-09-30 | ['observation_date', 'open_value', 'high_value', 'low_value', 'close_value', 'volume_value']
+
+$ grep -n "AAPL US Equity\|SPX Index\|APPROVED_SAMPLE" docs/BLOOMBERG_FIELD_MAPPING.md
+5:APPROVED_SAMPLE
+52:| Instrument | AAPL | AAPL US Equity |
+53:| Benchmark | SP500 | SPX Index |
+59:| AAPL | AAPL | AAPL | AAPL US Equity |
+60:| SP500 | SP500 | ^GSPC | SPX Index |
+76:### Instrument input - AAPL US Equity
+81:| provider_identifier | `AAPL US Equity` |
+89:### Benchmark input - SPX Index
+94:| provider_identifier | `SPX Index` |
+107:| ticker | application mapping | `canonical_ticker` of the series: AAPL or SP500 (never `AAPL US Equity` / `SPX Index`) |
+112:| volume | `volume_value` | teaching wrapper key - cast to `int`; `0` for SPX Index |
+146:Bloomberg-stage input  (AAPL US Equity / SPX Index, wrapper keys)
+160:- Access mode: APPROVED_SAMPLE (live connectivity not demonstrated)
+161:- Instrument identifier: `AAPL US Equity` -> canonical `AAPL`
+162:- Benchmark identifier: `SPX Index` -> canonical `SP500`
+165:- Missing fields: none in the fixture; SPX Index volume is `0` by construction
+177:[x] access mode is explicit (APPROVED_SAMPLE)
+178:[x] instrument mapping is documented (AAPL -> AAPL US Equity)
+179:[x] benchmark mapping is documented (SP500 -> SPX Index)
+183:[x] APPROVED_SAMPLE wrapper keys are labelled as teaching keys
