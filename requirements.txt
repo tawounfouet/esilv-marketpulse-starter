@@ -5,3 +5,5 @@ numpy
 
 yfinance
 pandas
+dash
+plotly
