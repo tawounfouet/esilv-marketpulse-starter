@@ -13,7 +13,7 @@ Statut : fusionnée dans main le 27/11/2026.
 
 Validation : exécution de python src/main.py.
 
-Capture : evidence/checkpoint-b/Tinmoiroine/01_pull_request.png
+Capture : evidence/boullaycharles/checkpoint-b-Boullay_Charles/01_pull_request.png
 
 **2. Revue de code effectuée**
 
