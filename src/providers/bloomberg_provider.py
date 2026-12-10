@@ -45,7 +45,7 @@ def normalize_bloomberg_history(observations, canonical_ticker):
     ]
 
 
-def fetch_bloomberg_prices(canonical_ticker, sample):
+def _get_sample_prices(canonical_ticker, sample):
     """Find the requested series in the loaded sample and normalize it."""
     identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
     for series in sample["series"]:
@@ -58,3 +58,17 @@ def fetch_bloomberg_prices(canonical_ticker, sample):
                 series["observations"], canonical_ticker
             )
     raise ValueError(f"No sample series for {identifier}.")
+
+
+def load_bloomberg_prices(*canonical_tickers):
+    """Load the approved sample once and return rows by canonical ticker."""
+    sample = load_bloomberg_reference_sample()
+    return {
+        ticker: _get_sample_prices(ticker, sample)
+        for ticker in canonical_tickers
+    }
+
+
+def fetch_bloomberg_prices(canonical_ticker):
+    """Return canonical rows for one ticker using the approved sample."""
+    return load_bloomberg_prices(canonical_ticker)[canonical_ticker]
