@@ -108,4 +108,17 @@ Status: In progress.
 
 ---
 
+
+## Execution instructions
+
+To run MarketPulse from the repository root:
+
+```bash
+python src/main.py
+```
+
+This command displays the market summary for the selected
+instrument and its benchmark.
+
+
 **Charles Boullay — ESILV — G06-T04 — 2026–2027**
