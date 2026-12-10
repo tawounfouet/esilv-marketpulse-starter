@@ -96,7 +96,7 @@ Additional team information: [TEAM.md](TEAM.md).
 - CSV and JSON
 - Yahoo Finance via yfinance
 - Bloomberg approved teaching samples
-- Dash and Plotly — target dashboard technologies
+- Dash and Plotly — financial dashboard and visualization
 
 ## 6. Target architecture
 
@@ -114,9 +114,8 @@ flowchart TD
 The application is designed to separate data acquisition,
 normalization, financial analytics and presentation.
 
-## 7. Repository structure
 
-Current core structure on the main branch:
+## 7. Repository structure
 
 ```text
 G06-T04/
@@ -127,7 +126,12 @@ G06-T04/
 ├── evidence/
 ├── src/
 │   ├── main.py
-│   └── analytics.py
+│   ├── analytics.py
+│   ├── dashboard.py
+│   └── providers/
+│       ├── __init__.py
+│       ├── yahoo_provider.py
+│       └── bloomberg_provider.py
 ├── CONTRIBUTING.md
 ├── README.md
 ├── TEAM.md
@@ -135,18 +139,19 @@ G06-T04/
 └── requirements.txt
 ```
 
-Target Python modules for the final project:
+### Application responsibilities
 
-```text
-src/
-├── main.py
-├── analytics.py
-├── dashboard.py
-└── providers/
-    ├── __init__.py
-    ├── yahoo_provider.py
-    └── bloomberg_provider.py
-```
+| File | Responsibility |
+|---|---|
+| main.py | Application orchestration and terminal output |
+| analytics.py | Financial calculations and date alignment |
+| dashboard.py | Dash presentation layer |
+| yahoo_provider.py | Yahoo Finance data acquisition |
+| bloomberg_provider.py | Bloomberg sample acquisition and normalization |
+
+Both the terminal and the dashboard consume the shared
+build_market_snapshot() function.
+
 
 ## 8. Installation
 
@@ -170,7 +175,26 @@ Install the dependencies declared for the current stage:
 python -m pip install -r requirements.txt
 ```
 
+
 ## 9. Running MarketPulse
+
+### Final provider configuration
+
+| Parameter | Value |
+|---|---|
+| Provider | Bloomberg stage |
+| Access mode | APPROVED_SAMPLE |
+| Instrument | AAPL — Apple Inc. |
+| Benchmark | SP500 — S&P 500 |
+| Lookback | 1 month |
+| Interval | Daily |
+
+The final execution path uses instructor-approved
+Bloomberg teaching samples.
+
+No Bloomberg account or live connection is required.
+
+### Terminal execution
 
 From the repository root:
 
@@ -178,15 +202,35 @@ From the repository root:
 python src/main.py
 ```
 
-The current main branch displays financial market data
-from local CSV and JSON files.
-
-The dashboard will be launched with the following command
-once the TD11 implementation is integrated:
+### Dashboard execution
 
 ```bash
 python src/dashboard.py
 ```
+
+The dashboard is available at:
+
+http://localhost:8050
+
+When using GitHub Codespaces, open port 8050 from
+the Ports panel.
+
+The dashboard displays:
+
+- Instrument and benchmark information.
+- Provider and access mode.
+- Lookback and interval.
+- Instrument return.
+- Benchmark return.
+- Relative performance.
+- Base-100 comparison chart.
+
+The dashboard and terminal use the same financial
+snapshot, ensuring consistent analytical results.
+
+APPROVED_SAMPLE data is illustrative teaching data
+and does not demonstrate live Bloomberg connectivity.
+
 
 ## 10. Financial indicators
 
@@ -238,31 +282,37 @@ AAPL outperforms the benchmark by approximately
 These figures are calculated from illustrative teaching data
 and are not certified historical market observations.
 
+
 ## 12. Project development status
 
-| TD | Subject | Current repository status |
+| TD | Subject | Status |
 |---|---|---|
-| TD01 | Bootstrap and Linux | Working environment established |
-| TD02 | Python, CSV and JSON | Local data handling implemented |
+| TD01 | Bootstrap and Linux | Environment established |
+| TD02 | Python, CSV and JSON | Implemented |
 | TD03 | Git Local Workflow | Individual commits available |
-| TD04 | Branches and Merge | Branch and merge history available |
-| TD05 | Remote Branch and PR | Pull Requests available |
-| TD06 | Code Review | Review workflow in progress |
-| TD07 | Financial Analytics | Analytics module on main; integration branch available |
-| TD08 | Yahoo Finance | Provider available on feature branch |
-| TD09 | Bloomberg Introduction | Field mapping on main |
-| TD10 | Bloomberg Provider | Implementation available on feature branches |
-| TD11 | Dash Dashboard | Pending integration |
-| TD12 | Integration and Release | Pending final validation |
+| TD04 | Branches and Merge | Branch workflow demonstrated |
+| TD05 | Remote Branch and PR | Collaborative workflow established |
+| TD06 | Code Review | Review workflow introduced |
+| TD07 | Financial Analytics | Integrated |
+| TD08 | Yahoo Finance | Provider available |
+| TD09 | Bloomberg Introduction | Field mapping documented |
+| TD10 | Bloomberg Provider | Integrated — APPROVED_SAMPLE |
+| TD11 | Dash Dashboard | Integrated |
+| TD12 | Integration and Release | Final validation |
 
-### Development branches
+### Final application scope
 
-- `feature/market-comparison`
-- `feature/yahoo-provider`
-- `feature/bloomberg-provider`
+- Local educational market data.
+- Yahoo Finance provider module.
+- Bloomberg approved sample provider.
+- Canonical market data normalization.
+- Financial analytics.
+- Shared application snapshot.
+- Terminal presentation.
+- Dash financial dashboard.
 
-The presence of an implementation on a feature branch
-does not mean that it is already integrated into main.
+The selected final runtime uses Bloomberg APPROVED_SAMPLE.
+
 
 ## 13. Bloomberg access
 
@@ -306,6 +356,10 @@ are stored in the `evidence/` directory.
 
 Git history and Pull Requests provide additional
 traceability of individual contributions.
+Final assessment evidence:
+
+- [Checkpoint C](evidence/checkpoint-c/)
+
 
 ## 16. Course documentation
 

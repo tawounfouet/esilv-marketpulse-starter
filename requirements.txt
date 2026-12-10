@@ -5,5 +5,7 @@ numpy
 
 yfinance
 pandas
+
+# Interactive dashboard
 dash
 plotly
