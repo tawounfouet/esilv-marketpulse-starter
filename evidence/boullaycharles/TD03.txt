@@ -1,0 +1,31 @@
+Sortie Console TD3 : 
+Tinmoiroine
+On branch evidence/boullaycharles-td01-td05
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        evidence/boullaycharles/TD01.txt
+        evidence/boullaycharles/TD02.txt
+        evidence/boullaycharles/TD03.txt
+        evidence/boullaycharles/TD04.txt
+        evidence/boullaycharles/TD05.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+8b9c6cb (HEAD -> evidence/boullaycharles-td01-td05, origin/main, origin/HEAD, main) Merge pull request #8 from eminboghos/evidence/boullaycharles-reorganisation
+7fbdf63 (origin/evidence/boullaycharles-reorganisation, evidence/boullaycharles-reorganisation) refactor: reorganize Charles Boullay evidence and checkpoints
+c3baf89 Update TD06.txt with code review details
+cd9310b Update TD06.txt by removing cross-review section
+49aab29 Merge pull request #7 from eminboghos/evidence/boullaycharles-td10
+6d1c882 (origin/evidence/boullaycharles-td10, evidence/boullaycharles-td10) docs: add Charles Boullay's TD10 Bloomberg execution trace
+c0a3ccf Merge pull request #5 from eminboghos/evidence/boullaycharles-td06-td09
+5db1cdd (origin/evidence/boullaycharles-td06-td09, evidence/boullaycharles-td06-td09) docs: add TD06-TD09 reports and checkpoint B evidence
+cb3e92b Merge pull request #4 from eminboghos/docs/bloomberg-mapping
+04ea3a6 (origin/docs/bloomberg-mapping) docs: map Bloomberg stage to MarketPulse
+commit f66d2ffcecaca430d7495428c45f1737265d68ce
+Author: Tinmoiroine <159015895+Tinmoiroine@users.noreply.github.com>
+Date:   Thu Nov 26 16:20:14 2026 +0000
+
+    feat: add reusable market summary
+
+ src/main.py | 44 +++++++++++++++++++++++++++++---------------
+ 1 file changed, 29 insertions(+), 15 deletions(-)
+@Tinmoiroine ➜ /workspaces/G06-T04 (evidence/boullaycharles-td01-td05) $ 
