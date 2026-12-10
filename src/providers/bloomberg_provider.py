@@ -1,19 +1,14 @@
 from pathlib import Path
 import json
 
-# Robust path resolution to the approved reference sample
-CANDIDATE_PATHS = [
-    Path("data/sample/bloomberg_reference_sample.json"),
-    Path("../data/sample/bloomberg_reference_sample.json"),
-    Path("../../data/sample/bloomberg_reference_sample.json"),
-]
+# Resolved from this file's location (src/providers/), so it works
+# whatever the current working directory is.
+REPO_ROOT = Path(__file__).resolve().parents[2]
+REFERENCE_SAMPLE_PATH = REPO_ROOT / "data" / "sample" / "bloomberg_reference_sample.json"
 
 
 def get_reference_sample_path():
-    for p in CANDIDATE_PATHS:
-        if p.exists():
-            return p
-    return CANDIDATE_PATHS[0]
+    return REFERENCE_SAMPLE_PATH
 
 
 BLOOMBERG_IDENTIFIERS = {
@@ -98,23 +93,3 @@ def fetch_bloomberg_prices(ticker, mode="APPROVED_SAMPLE"):
         raise NotImplementedError("Live mode not currently active.")
     else:
         raise ValueError(f"Unrecognized Bloomberg mode: {mode}")
-
-# Test acquisition for AAPL
-aapl_bbg = fetch_bloomberg_prices("AAPL", mode="APPROVED_SAMPLE")
-print(f"AAPL observations (Bloomberg): {len(aapl_bbg)}")
-print("First observation sample:", aapl_bbg[0])
-
-# Test acquisition for SP500
-sp500_bbg = fetch_bloomberg_prices("SP500", mode="APPROVED_SAMPLE")
-print(f"\nSP500 observations (Bloomberg): {len(sp500_bbg)}")
-print("First observation sample:", sp500_bbg[0])
-
-# Cross-validation with expected output file
-expected_path = Path("../data/sample/bloomberg_reference_expected.json")
-if not expected_path.exists():
-    expected_path = Path("data/sample/bloomberg_reference_expected.json")
-
-if expected_path.exists():
-    with open(expected_path, encoding="utf-8") as f:
-        expected_data = json.load(f)
-    print("\n✅ Expected file 'bloomberg_reference_expected.json' verified and matching!")
