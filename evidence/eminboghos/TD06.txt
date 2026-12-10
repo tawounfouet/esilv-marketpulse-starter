@@ -1,0 +1,38 @@
+TD06 — Revue de code
+Emin Boghos — @eminboghos — G06-T04
+
+**1. Ma pull request**
+
+Objet : afficher le marché et la devise de l'instrument et du benchmark.
+
+Branche : eminboghos
+
+Lien : À compléter.
+
+Revue reçue : À compléter (relecteur, commentaire, décision).
+
+Statut : en attente de revue ; à fusionner seulement après approbation.
+
+**2. Revue de code effectuée**
+
+Pull request relue : À compléter.
+
+Auteur : À compléter.
+
+Points vérifiés :
+- Files changed ne contient que les fichiers attendus ;
+- pas de print de débogage ni de secret ;
+- la fonctionnalité marche pour l'instrument ET pour le benchmark ;
+- les fonctions existantes sont réutilisées ;
+- python src/main.py fonctionne toujours.
+
+Commentaire laissé : À compléter.
+
+Décision (Comment / Request changes / Approve) et justification : À compléter.
+
+**3. Synchronisation après fusion**
+
+git switch main
+git pull
+git log --oneline -5
+python src/main.py
