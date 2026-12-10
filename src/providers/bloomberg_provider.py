@@ -1,6 +1,9 @@
 from pathlib import Path
 import json
 
+# Must match docs/BLOOMBERG_FIELD_MAPPING.md ("APPROVED_SAMPLE" or "LIVE").
+ACCESS_MODE = "APPROVED_SAMPLE"
+
 # Resolved from this file's location (src/providers/), so it works
 # whatever the current working directory is.
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -61,15 +64,7 @@ def normalize_reference_series(series):
     return rows
 
 
-def fetch_approved_sample_prices(provider_identifier, sample_path=None):
-    """
-    Extract and normalize prices for an identifier in APPROVED_SAMPLE mode.
-    """
-    payload = load_bloomberg_reference_sample(sample_path)
-    series = find_reference_series(payload, provider_identifier)
-    return normalize_reference_series(series)
-
-
+# ---- LIVE path: body supplied or demonstrated by the instructor ----
 def fetch_raw_bloomberg_history(identifier, start_date=None, end_date=None):
     """Hook for live dealing-room acquisition."""
     raise NotImplementedError(
@@ -77,18 +72,40 @@ def fetch_raw_bloomberg_history(identifier, start_date=None, end_date=None):
     )
 
 
-def fetch_bloomberg_prices(ticker, mode="APPROVED_SAMPLE"):
+def normalize_bloomberg_history(raw_data, canonical_ticker):
     """
-    Main entry point for Bloomberg prices acquisition.
+    Normalize LIVE Bloomberg output into canonical rows.
+    Must use ONLY the field names recorded in docs/BLOOMBERG_FIELD_MAPPING.md.
     """
-    if ticker not in BLOOMBERG_IDENTIFIERS:
-        raise KeyError(f"Unknown canonical ticker for Bloomberg provider: {ticker}")
-        
-    provider_id = BLOOMBERG_IDENTIFIERS[ticker]
+    raise NotImplementedError("No LIVE Bloomberg field was observed (APPROVED_SAMPLE mode).")
 
-    if mode == "APPROVED_SAMPLE":
-        return fetch_approved_sample_prices(provider_id)
-    elif mode == "LIVE":
-        return fetch_raw_bloomberg_history(provider_id)
-    else:
-        raise ValueError(f"Unrecognized Bloomberg mode: {mode}")
+
+# ---- Public entry point ----
+def fetch_bloomberg_prices(canonical_ticker):
+    """
+    Return canonical rows for a canonical ticker ("AAPL" or "SP500"),
+    using the access mode set in ACCESS_MODE.
+    """
+    if canonical_ticker not in BLOOMBERG_IDENTIFIERS:
+        raise KeyError(f"Unknown canonical ticker for Bloomberg provider: {canonical_ticker}")
+
+    identifier = BLOOMBERG_IDENTIFIERS[canonical_ticker]
+
+    if ACCESS_MODE == "APPROVED_SAMPLE":
+        series = find_reference_series(load_bloomberg_reference_sample(), identifier)
+        if series["canonical_ticker"] != canonical_ticker:
+            raise ValueError(f"Sample ticker mismatch for {identifier}")
+        return normalize_reference_series(series)
+
+    if ACCESS_MODE == "LIVE":
+        raw_data = fetch_raw_bloomberg_history(identifier)
+        return normalize_bloomberg_history(raw_data, canonical_ticker)
+
+    raise ValueError(f"Unrecognized Bloomberg access mode: {ACCESS_MODE}")
+
+
+def provider_label():
+    """Honest provider label, including the access mode."""
+    if ACCESS_MODE == "LIVE":
+        return "Bloomberg - LIVE"
+    return "Bloomberg stage - APPROVED_SAMPLE"

@@ -4,10 +4,11 @@ import sys
 
 from analytics import (
     align_series,
+    calculate_base_100,
     calculate_period_return,
     calculate_relative_performance,
 )
-from providers.yahoo_provider import YAHOO_SYMBOL_MAPPING, fetch_yahoo_prices
+from providers.bloomberg_provider import fetch_bloomberg_prices, provider_label
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
@@ -15,9 +16,6 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 # These starter values mirror config/settings.yml.
 # settings.yml is a human-readable configuration contract in the CORE.
 # Parsing YAML is optional and is not required by the 18-hour lab sequence.
-PROVIDER_LABEL = "Yahoo Finance via yfinance"
-LOOKBACK = "1mo"
-INTERVAL = "1d"
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 MIN_COMMON_SESSIONS = 2
@@ -28,94 +26,77 @@ def load_instruments():
         return json.load(file)
 
 
-def fetch_prices(asset):
+def build_market_snapshot():
     """
-    Retrieve canonical observations for one asset from Yahoo Finance.
+    Build the shared MarketPulse snapshot consumed by the terminal (main.py)
+    and the dashboard (dashboard.py). See
+    labs/12_MARKETPULSE_APPLICATION_SNAPSHOT_CONTRACT.md.
     """
-    canonical_ticker = asset["ticker"]
-    yahoo_symbol = YAHOO_SYMBOL_MAPPING[canonical_ticker]
-    return fetch_yahoo_prices(
-        yahoo_symbol,
-        canonical_ticker,
-        period=LOOKBACK,
-        interval=INTERVAL,
-    )
-
-
-def display_asset(title, asset, prices, period_return, show_currency=True):
-    """
-    Display a standardized summary for an instrument or a benchmark.
-    """
-    currency_suffix = f" {asset.get('currency', '')}" if show_currency else ""
-
-    print(title)
-    print(f"{asset['ticker']} - {asset['name']}")
-    print(f"Market       : {asset['market']}")
-    print(f"Observations : {len(prices)}")
-    print(
-        f"First close  : {float(prices[0]['close']):.2f}{currency_suffix}"
-        f" ({prices[0]['date']})"
-    )
-    print(
-        f"Last close   : {float(prices[-1]['close']):.2f}{currency_suffix}"
-        f" ({prices[-1]['date']})"
-    )
-    print(f"Period return: {period_return:+.2f}%")
-
-
-def main():
     instruments = load_instruments()
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    raw_instrument_prices = fetch_prices(instrument)
-    raw_benchmark_prices = fetch_prices(benchmark)
+    instrument_prices = fetch_bloomberg_prices(instrument["ticker"])
+    benchmark_prices = fetch_bloomberg_prices(benchmark["ticker"])
 
-    instrument_prices, benchmark_prices = align_series(
-        raw_instrument_prices,
-        raw_benchmark_prices,
-    )
+    aligned_instrument, aligned_benchmark = align_series(instrument_prices, benchmark_prices)
 
-    if len(instrument_prices) < MIN_COMMON_SESSIONS:
-        print("=== MarketPulse ===")
-        print(f"Data source: {PROVIDER_LABEL}")
-        print()
-        print(
-            f"Insufficient data: {len(instrument_prices)} common session(s) "
+    if len(aligned_instrument) < MIN_COMMON_SESSIONS:
+        raise ValueError(
+            f"Insufficient data: {len(aligned_instrument)} common session(s) "
             f"between {instrument['ticker']} and {benchmark['ticker']} "
             f"(at least {MIN_COMMON_SESSIONS} required to compute returns)."
         )
+
+    instrument_return = calculate_period_return(aligned_instrument)
+    benchmark_return = calculate_period_return(aligned_benchmark)
+
+    return {
+        "provider": provider_label(),
+        "lookback": LOOKBACK_LABEL,
+        "interval": INTERVAL_LABEL,
+        "instrument": {"ticker": instrument["ticker"], "name": instrument["name"]},
+        "benchmark": {"ticker": benchmark["ticker"], "name": benchmark["name"]},
+        "instrument_return": instrument_return,
+        "benchmark_return": benchmark_return,
+        "relative_performance": calculate_relative_performance(
+            instrument_return,
+            benchmark_return,
+        ),
+        "instrument_base_100": calculate_base_100(aligned_instrument),
+        "benchmark_base_100": calculate_base_100(aligned_benchmark),
+    }
+
+
+def main():
+    try:
+        snapshot = build_market_snapshot()
+    except ValueError as error:
+        print(error)
         sys.exit(1)
 
-    start_date = instrument_prices[0]["date"]
-    end_date = instrument_prices[-1]["date"]
+    instrument = snapshot["instrument"]
+    benchmark = snapshot["benchmark"]
+    base_100 = snapshot["instrument_base_100"]
 
-    instrument_return = calculate_period_return(instrument_prices)
-    benchmark_return = calculate_period_return(benchmark_prices)
-    relative_performance = calculate_relative_performance(
-        instrument_return,
-        benchmark_return,
+    print("Provider")
+    print(snapshot["provider"])
+    print()
+    print("Market configuration")
+    print(f"Instrument    : {instrument['ticker']} - {instrument['name']}")
+    print(f"Benchmark     : {benchmark['name']}")
+    print(f"Period        : {snapshot['lookback']}")
+    print(f"Interval      : {snapshot['interval']}")
+    print(f"Common period : {base_100[0]['date']} -> {base_100[-1]['date']}")
+    print()
+    print(f"Instrument return : {snapshot['instrument_return']:+.2f}%")
+    print(f"Benchmark return  : {snapshot['benchmark_return']:+.2f}%")
+    print()
+    print("Relative performance")
+    print(
+        f"{instrument['ticker']} vs {benchmark['ticker']} : "
+        f"{snapshot['relative_performance']:+.2f} percentage points"
     )
-
-    print("=== MarketPulse ===")
-    print(f"Data source: {PROVIDER_LABEL}")
-    print(f"Period     : {LOOKBACK_LABEL}")
-    print(f"Interval   : {INTERVAL_LABEL}")
-    print(f"Common period: {start_date} -> {end_date}")
-    print()
-    display_asset("Instrument", instrument, instrument_prices, instrument_return)
-    print()
-    display_asset(
-        "Benchmark",
-        benchmark,
-        benchmark_prices,
-        benchmark_return,
-        show_currency=False,
-    )
-    print()
-    print("Performance comparison")
-    print(f"Common dates        : {len(instrument_prices)}")
-    print(f"Relative performance: {relative_performance:+.2f} percentage points")
 
 
 if __name__ == "__main__":
