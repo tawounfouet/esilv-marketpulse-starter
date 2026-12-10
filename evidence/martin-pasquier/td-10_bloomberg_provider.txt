@@ -1,0 +1,40 @@
+TD10 - Bloomberg Provider - evidence (Martin Pasquier)
+Branch: feature/bloomberg-provider
+Access mode: APPROVED_SAMPLE - this run is NOT evidence of live Bloomberg connectivity
+
+$ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage - APPROVED_SAMPLE
+
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Period     : 1 month
+Interval   : Daily
+Common dates : 21 (2026-09-01 -> 2026-09-30)
+
+Performance
+Instrument return : +6.48%
+Benchmark return  : +2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100 (last value)
+AAPL : 106.48
+SP500 : 102.15
+
+$ python -c "import sys; sys.path.insert(0, 'src'); import main"   # import safety: must print nothing
+(no output)
+
+$ provider output vs data/sample/bloomberg_reference_expected.json
+rows == expected : True
+AAPL rows        : 21 | first: {'date': '2026-09-01', 'ticker': 'AAPL', 'open': 249.2, 'high': 251.5, 'low': 248.0, 'close': 250.0, 'volume': 38000000}
+SP500 rows       : 21 | first: {'date': '2026-09-01', 'ticker': 'SP500', 'open': 6592.0, 'high': 6615.0, 'low': 6580.0, 'close': 6600.0, 'volume': 0}
+canonical keys   : True
+tickers          : {'AAPL'} {'SP500'}
+snapshot keys    : 10 ['benchmark', 'benchmark_base_100', 'benchmark_return', 'instrument', 'instrument_base_100', 'instrument_return', 'interval', 'lookback', 'provider', 'relative_performance']
+
+$ grep -n -i "bloomberg\|US Equity\|SPX" src/analytics.py   # must be empty
+(no match - analytics.py stays provider-neutral)
