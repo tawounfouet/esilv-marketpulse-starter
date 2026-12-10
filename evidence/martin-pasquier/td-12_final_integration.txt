@@ -1,0 +1,111 @@
+TD12 - Integration + Release - evidence (Martin Pasquier)
+Branch: feature/final-integration
+Final provider: Bloomberg stage - APPROVED_SAMPLE (not live Bloomberg)
+
+== Cleanup
+- tests moved from src/analytics.py and src/providers/yahoo_provider.py to tests/ (analytics.py imported pytest => ImportError in a clean env)
+- src/providers/_init_.py renamed to __init__.py
+- README: final provider/mode, install/run commands, environment constraints
+
+$ grep -rhn "^import \|^from " src/ | sort -u
+from analytics import (
+from dash import Dash, dcc, html
+from main import build_market_snapshot
+from pathlib import Path
+from providers.bloomberg_provider import fetch_bloomberg_prices, provider_label
+import json
+import plotly.graph_objects as go
+import yfinance as yf
+
+$ cat requirements.txt
+# MarketPulse direct dependencies.
+# TD08: Yahoo Finance provider (src/providers/yahoo_provider.py)
+yfinance
+# TD11: Dash dashboard (src/dashboard.py)
+dash
+plotly
+
+$ python -m pytest -q tests/test_analytics.py
+19 passed in 0.03s
+
+== Final terminal run
+$ git branch --show-current
+feature/final-integration
+$ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage - APPROVED_SAMPLE
+
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Period     : 1 month
+Interval   : Daily
+Common dates : 21 (2026-09-01 -> 2026-09-30)
+
+Performance
+Instrument return : +6.48%
+Benchmark return  : +2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100 (last value)
+AAPL : 106.48
+SP500 : 102.15
+
+== Clean reproducibility test
+$ git clone -b feature/final-integration https://github.com/Vinsmoke88/esilv-marketpulse-g06-t05.git marketpulse-repro
+$ git log --oneline -1
+6f1f6fc chore: prepare MarketPulse final release
+$ python -m venv .venv
+$ source .venv/Scripts/activate
+$ python --version
+Python 3.14.3
+$ python -m pip list   # fresh venv
+Package Version
+------- -------
+pip     25.3
+$ python -m pip install -r requirements.txt
+exit=0
+$ python -m pip list | grep -i -E "^(dash|plotly|yfinance) "
+dash               4.5.2
+plotly             7.2.0
+yfinance           1.8.0
+$ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage - APPROVED_SAMPLE
+
+Instrument : AAPL - Apple Inc.
+Benchmark  : S&P 500
+Period     : 1 month
+Interval   : Daily
+Common dates : 21 (2026-09-01 -> 2026-09-30)
+
+Performance
+Instrument return : +6.48%
+Benchmark return  : +2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100 (last value)
+AAPL : 106.48
+SP500 : 102.15
+$ python src/dashboard.py
+Dash is running on http://127.0.0.1:8050/
+
+ * Serving Flask app 'dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:8050
+Press CTRL+C to quit
+127.0.0.1 - - [10/Dec/2026 13:10:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:10:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 13:10:36] "GET / HTTP/1.1" 200 -
+$ curl -s -o /dev/null -w "HTTP %{http_code}" http://127.0.0.1:8050/
+HTTP 200
+(dashboard served from the clean clone - see 02_dash_dashboard.png - then stopped with Ctrl+C)
+$ deactivate
