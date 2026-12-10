@@ -1,105 +1,109 @@
-"""Run the MarketPulse comparison with Yahoo Finance data."""
+"""Build and display the MarketPulse comparison."""
 
 import json
 from pathlib import Path
 
-from analytics import (
-    align_series,
-    calculate_base_100,
-    calculate_period_return,
-    calculate_relative_performance,
-)
-from providers.yahoo_provider import (
-    PROVIDER_LABEL,
-    fetch_canonical_prices,
-    get_yahoo_symbol,
-)
+if __package__:
+    from . import analytics
+    from .providers import bloomberg_provider
+else:
+    import analytics
+    from providers import bloomberg_provider
 
 
-DATA_DIR = Path("data/sample")
-LOOKBACK = "1mo"
-INTERVAL = "1d"
+DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "sample"
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
 
 
 def load_instruments():
     """Load the canonical instrument and benchmark descriptions."""
-    with open(DATA_DIR / "instruments.json", encoding="utf-8") as file:
+    with (DATA_DIR / "instruments.json").open(encoding="utf-8") as file:
         return json.load(file)
 
 
-def main():
+def build_market_snapshot():
+    """Return one comparison result for the CLI and the Dash dashboard."""
     instruments = load_instruments()
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    # Both series use the same remote period and interval.
-    instrument_prices = fetch_canonical_prices(
-        instrument["ticker"], LOOKBACK, INTERVAL
+    sample = bloomberg_provider.load_bloomberg_reference_sample()
+    instrument_prices = bloomberg_provider.fetch_bloomberg_prices(
+        instrument["ticker"], sample
     )
-    benchmark_prices = fetch_canonical_prices(
-        benchmark["ticker"], LOOKBACK, INTERVAL
+    benchmark_prices = bloomberg_provider.fetch_bloomberg_prices(
+        benchmark["ticker"], sample
     )
-
-    aligned_instrument, aligned_benchmark = align_series(
+    aligned_instrument, aligned_benchmark = analytics.align_series(
         instrument_prices, benchmark_prices
     )
     if not aligned_instrument:
         raise ValueError("No common observation dates for instrument and benchmark.")
 
-    instrument_return = calculate_period_return(aligned_instrument)
-    benchmark_return = calculate_period_return(aligned_benchmark)
-    relative_performance = calculate_relative_performance(
-        instrument_return, benchmark_return
-    )
-    instrument_base_100 = calculate_base_100(aligned_instrument)
-    benchmark_base_100 = calculate_base_100(aligned_benchmark)
+    instrument_return = analytics.calculate_period_return(aligned_instrument)
+    benchmark_return = analytics.calculate_period_return(aligned_benchmark)
 
+    return {
+        "provider": bloomberg_provider.PROVIDER_LABEL,
+        "access_mode": bloomberg_provider.ACCESS_MODE,
+        "lookback": LOOKBACK_LABEL,
+        "interval": INTERVAL_LABEL,
+        "instrument": instrument,
+        "benchmark": benchmark,
+        "instrument_prices": instrument_prices,
+        "benchmark_prices": benchmark_prices,
+        "instrument_return": instrument_return,
+        "benchmark_return": benchmark_return,
+        "relative_performance": analytics.calculate_relative_performance(
+            instrument_return, benchmark_return
+        ),
+        "instrument_base_100": analytics.calculate_base_100(aligned_instrument),
+        "benchmark_base_100": analytics.calculate_base_100(aligned_benchmark),
+    }
+
+
+def print_market_snapshot(snapshot):
+    """Display market data and shared comparison metrics in the terminal."""
     print("=== MarketPulse ===")
-    print(f"Provider  : {PROVIDER_LABEL} via yfinance")
-    print(f"Lookback  : {LOOKBACK_LABEL}")
-    print(f"Interval  : {INTERVAL_LABEL}")
-    print()
+    print(f"Provider  : {snapshot['provider']}")
+    print(f"Lookback  : {snapshot['lookback']}")
+    print(f"Interval  : {snapshot['interval']}")
 
-    print("Instrument")
-    print(f"{instrument['ticker']} - {instrument['name']}")
-    print(f"Yahoo symbol : {get_yahoo_symbol(instrument['ticker'])}")
-    print(f"Observations : {len(instrument_prices)}")
-    print(f"Date range   : {instrument_prices[0]['date']} to {instrument_prices[-1]['date']}")
-    print(f"Last close   : {instrument_prices[-1]['close']:.2f} {instrument['currency']}")
-    print()
+    for role in ("instrument", "benchmark"):
+        market = snapshot[role]
+        prices = snapshot[f"{role}_prices"]
+        print()
+        print(role.capitalize())
+        print(f"{market['ticker']} - {market['name']}")
+        print(f"Observations : {len(prices)}")
+        print(f"Date range   : {prices[0]['date']} to {prices[-1]['date']}")
+        print(f"Last close   : {prices[-1]['close']:.2f} {market['currency']}")
 
-    print("Benchmark")
-    print(f"{benchmark['ticker']} - {benchmark['name']}")
-    print(f"Yahoo symbol : {get_yahoo_symbol(benchmark['ticker'])}")
-    print(f"Observations : {len(benchmark_prices)}")
-    print(f"Date range   : {benchmark_prices[0]['date']} to {benchmark_prices[-1]['date']}")
-    print(f"Last close   : {benchmark_prices[-1]['close']:.2f} {benchmark['currency']}")
+    base_100 = snapshot["instrument_base_100"]
     print()
-
     print("Comparison on common dates")
-    print(f"Aligned sessions : {len(aligned_instrument)}")
-    print(f"Common date range: {aligned_instrument[0]['date']} to {aligned_instrument[-1]['date']}")
-    print(f"{instrument['ticker']} period return : {instrument_return:+.2f}%")
-    print(f"{benchmark['ticker']} period return : {benchmark_return:+.2f}%")
+    print(f"Aligned sessions : {len(base_100)}")
+    print(f"Common date range: {base_100[0]['date']} to {base_100[-1]['date']}")
+    for role in ("instrument", "benchmark"):
+        ticker = snapshot[role]["ticker"]
+        period_return = snapshot[f"{role}_return"]
+        print(f"{ticker} period return : {period_return:+.2f}%")
     print(
-        f"Relative performance : {relative_performance:+.2f} "
+        f"Relative performance : {snapshot['relative_performance']:+.2f} "
         "percentage points"
     )
-    print()
 
+    print()
     print("Base 100")
-    print(
-        f"{instrument['ticker']}: "
-        f"{instrument_base_100[0]['value']:.2f} -> "
-        f"{instrument_base_100[-1]['value']:.2f}"
-    )
-    print(
-        f"{benchmark['ticker']}: "
-        f"{benchmark_base_100[0]['value']:.2f} -> "
-        f"{benchmark_base_100[-1]['value']:.2f}"
-    )
+    for role in ("instrument", "benchmark"):
+        ticker = snapshot[role]["ticker"]
+        series = snapshot[f"{role}_base_100"]
+        print(f"{ticker}: {series[0]['value']:.2f} -> {series[-1]['value']:.2f}")
+
+
+def main():
+    print_market_snapshot(build_market_snapshot())
 
 
 if __name__ == "__main__":
