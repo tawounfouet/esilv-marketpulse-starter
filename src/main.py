@@ -23,18 +23,19 @@ def load_instruments():
 
 
 def build_market_snapshot():
-    """Return one comparison result for the CLI and the Dash dashboard."""
+    """Return the shared TD11 snapshot and the raw rows for the CLI summary.
+
+    The provider label includes the actual access mode so both views show it.
+    """
     instruments = load_instruments()
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    sample = bloomberg_provider.load_bloomberg_reference_sample()
-    instrument_prices = bloomberg_provider.fetch_bloomberg_prices(
-        instrument["ticker"], sample
+    prices = bloomberg_provider.load_bloomberg_prices(
+        instrument["ticker"], benchmark["ticker"]
     )
-    benchmark_prices = bloomberg_provider.fetch_bloomberg_prices(
-        benchmark["ticker"], sample
-    )
+    instrument_prices = prices[instrument["ticker"]]
+    benchmark_prices = prices[benchmark["ticker"]]
     aligned_instrument, aligned_benchmark = analytics.align_series(
         instrument_prices, benchmark_prices
     )
