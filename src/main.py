@@ -1,15 +1,26 @@
 from pathlib import Path
-import csv
 import json
+import sys
+
+from analytics import (
+    align_series,
+    calculate_period_return,
+    calculate_relative_performance,
+)
+from providers.yahoo_provider import YAHOO_SYMBOL_MAPPING, fetch_yahoo_prices
 
 
-DATA_DIR = Path("data/sample")
+DATA_DIR = Path(__file__).resolve().parent.parent / "data" / "sample"
 
 # These starter values mirror config/settings.yml.
 # settings.yml is a human-readable configuration contract in the CORE.
 # Parsing YAML is optional and is not required by the 18-hour lab sequence.
+PROVIDER_LABEL = "Yahoo Finance via yfinance"
+LOOKBACK = "1mo"
+INTERVAL = "1d"
 LOOKBACK_LABEL = "1 month"
 INTERVAL_LABEL = "Daily"
+MIN_COMMON_SESSIONS = 2
 
 
 def load_instruments():
@@ -17,83 +28,95 @@ def load_instruments():
         return json.load(file)
 
 
-def load_prices():
-    with open(DATA_DIR / "prices.csv", encoding="utf-8", newline="") as file:
-        return list(csv.DictReader(file))
+def fetch_prices(asset):
+    """
+    Retrieve canonical observations for one asset from Yahoo Finance.
+    """
+    canonical_ticker = asset["ticker"]
+    yahoo_symbol = YAHOO_SYMBOL_MAPPING[canonical_ticker]
+    return fetch_yahoo_prices(
+        yahoo_symbol,
+        canonical_ticker,
+        period=LOOKBACK,
+        interval=INTERVAL,
+    )
 
 
-def filter_prices(prices, ticker):
-    return [row for row in prices if row["ticker"] == ticker]
-
-def get_first_close(prices):
+def display_asset(title, asset, prices, period_return, show_currency=True):
     """
-    Return the initial close price of a price series as a float.
+    Display a standardized summary for an instrument or a benchmark.
     """
-    if not prices:
-        return 0.0
-    return float(prices[0]["close"])
-
-
-def get_last_close(prices):
-    """
-    Return the final close price of a price series as a float.
-    """
-    if not prices:
-        return 0.0
-    return float(prices[-1]["close"])
-
-def display_market_summary(asset, prices, show_currency=True):
-    """
-    Display a standardized market summary for any instrument or benchmark.
-    
-    Args:
-        asset (dict): Metadata dictionary (containing 'ticker', 'name', 'currency').
-        prices (list): Filtered observation dictionaries.
-        show_currency (bool): Whether to append the currency code to prices.
-    """
-    first_close = get_first_close(prices)
-    last_close = get_last_close(prices)
     currency_suffix = f" {asset.get('currency', '')}" if show_currency else ""
 
+    print(title)
     print(f"{asset['ticker']} - {asset['name']}")
+    print(f"Market       : {asset['market']}")
     print(f"Observations : {len(prices)}")
-    print(f"First close  : {first_close:.2f}{currency_suffix}")
-    print(f"Last close   : {last_close:.2f}{currency_suffix}")
+    print(
+        f"First close  : {float(prices[0]['close']):.2f}{currency_suffix}"
+        f" ({prices[0]['date']})"
+    )
+    print(
+        f"Last close   : {float(prices[-1]['close']):.2f}{currency_suffix}"
+        f" ({prices[-1]['date']})"
+    )
+    print(f"Period return: {period_return:+.2f}%")
+
 
 def main():
     instruments = load_instruments()
-    prices = load_prices()
-
     instrument = instruments["instrument"]
     benchmark = instruments["benchmark"]
 
-    instrument_prices = filter_prices(prices, instrument["ticker"])
-    benchmark_prices = filter_prices(prices, benchmark["ticker"])
+    raw_instrument_prices = fetch_prices(instrument)
+    raw_benchmark_prices = fetch_prices(benchmark)
 
-    instrument_latest = instrument_prices[-1]
-    benchmark_latest = benchmark_prices[-1]
+    instrument_prices, benchmark_prices = align_series(
+        raw_instrument_prices,
+        raw_benchmark_prices,
+    )
+
+    if len(instrument_prices) < MIN_COMMON_SESSIONS:
+        print("=== MarketPulse ===")
+        print(f"Data source: {PROVIDER_LABEL}")
+        print()
+        print(
+            f"Insufficient data: {len(instrument_prices)} common session(s) "
+            f"between {instrument['ticker']} and {benchmark['ticker']} "
+            f"(at least {MIN_COMMON_SESSIONS} required to compute returns)."
+        )
+        sys.exit(1)
+
+    start_date = instrument_prices[0]["date"]
+    end_date = instrument_prices[-1]["date"]
+
+    instrument_return = calculate_period_return(instrument_prices)
+    benchmark_return = calculate_period_return(benchmark_prices)
+    relative_performance = calculate_relative_performance(
+        instrument_return,
+        benchmark_return,
+    )
 
     print("=== MarketPulse ===")
-    print("Data source: Local CSV")
+    print(f"Data source: {PROVIDER_LABEL}")
+    print(f"Period     : {LOOKBACK_LABEL}")
+    print(f"Interval   : {INTERVAL_LABEL}")
+    print(f"Common period: {start_date} -> {end_date}")
     print()
-    print("Instrument")
-    print(f"{instrument['ticker']} - {instrument['name']}")
-    print(f"Market : {instrument['market']}")
-    print(f"Last price: {instrument_latest['close']} {instrument['currency']}")
+    display_asset("Instrument", instrument, instrument_prices, instrument_return)
     print()
-    print("Benchmark")
-    print(f"{benchmark['ticker']} - {benchmark['name']}")
-    print(f"Market : {benchmark['market']}")
-    print(f"Last level: {benchmark_latest['close']}")
+    display_asset(
+        "Benchmark",
+        benchmark,
+        benchmark_prices,
+        benchmark_return,
+        show_currency=False,
+    )
     print()
-    print(f"Period: {LOOKBACK_LABEL}")
-    print(f"Interval: {INTERVAL_LABEL}")
-    print()
-    print("Observations")
-    print(f"{instrument['ticker']}: {len(instrument_prices)}")
-    print(f"{benchmark['ticker']}: {len(benchmark_prices)}")
+    print("Performance comparison")
+    print(f"Common dates        : {len(instrument_prices)}")
+    print(f"Relative performance: {relative_performance:+.2f} percentage points")
 
 
 if __name__ == "__main__":
     main()
-
