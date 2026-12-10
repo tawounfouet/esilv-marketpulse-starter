@@ -97,6 +97,11 @@ def main():
         f"{instrument['ticker']} vs {benchmark['ticker']} : "
         f"{snapshot['relative_performance']:+.2f} percentage points"
     )
+    print()
+    print("Base 100 comparison")
+    for series in (snapshot["instrument_base_100"], snapshot["benchmark_base_100"]):
+        first, last = series[0], series[-1]
+        print(f"{first['ticker']}: {first['value']:.2f} -> {last['value']:.2f}")
 
 
 if __name__ == "__main__":

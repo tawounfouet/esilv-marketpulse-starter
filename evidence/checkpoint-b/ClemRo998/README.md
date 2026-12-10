@@ -32,7 +32,7 @@ Managing concurrent changes during collaborative development: while correcting t
 
 | File | Status |
 |---|---|
-| `PR_ClemRo998.png` | present |
-| `PR_review_ClemRo998.png` | present |
-| `03_yahoo_market_data_ClemRo998.png` | present |
-| `04_instrument_benchmark_ClemRo998.png` | present |
+| `01_pull_request.png` | present |
+| `02_code_review.png` | present |
+| `03_yahoo_market_data.png` | present |
+| `04_instrument_benchmark.png` | Live Yahoo Finance run of `python src/main.py` on the TD08 completion branch |
