@@ -188,10 +188,17 @@ present many times
 
 ## Canonical runtime
 
-Terminal:
+Terminal (TD10, using the checked-in Bloomberg `APPROVED_SAMPLE`):
 
 ```bash
 python src/main.py
+```
+
+The sample covers September 2026 for AAPL and the S&P 500. The TD08
+Yahoo Finance path is still available after installing `requirements.txt`:
+
+```bash
+python src/providers/yahoo_provider.py
 ```
 
 Dashboard, introduced in TD11:
