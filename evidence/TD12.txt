@@ -1,0 +1,287 @@
+==============================================
+TD12 - Integration and Release
+==============================================
+
+Charles Boullay
+GitHub: @Tinmoiroine
+Team: G06-T04
+ESILV - 2026/2027
+
+Integration branch: feature/final-integration
+Integration commit: 31b1638
+Final merge commit: 2d6c64d
+
+Pull Request:
+https://github.com/eminboghos/G06-T04/pull/17
+
+==============================================
+FINAL REPRODUCIBILITY TEST
+==============================================
+
++ git clone --branch main https://github.com/eminboghos/G06-T04.git /tmp/marketpulse-final.AiUhWK/MarketPulse
+Cloning into '/tmp/marketpulse-final.AiUhWK/MarketPulse'...
++ cd /tmp/marketpulse-final.AiUhWK/MarketPulse
++ git switch --detach
+HEAD is now at 2d6c64d Merge pull request #17 from eminboghos/feature/final-integration
++ git log -1 --oneline
+2d6c64d Merge pull request #17 from eminboghos/feature/final-integration
++ python -m venv .venv
++ source .venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/tmp/marketpulse-final.AiUhWK/MarketPulse/.venv
+++ VIRTUAL_ENV=/tmp/marketpulse-final.AiUhWK/MarketPulse/.venv
+++ _OLD_VIRTUAL_PATH=/vscode/bin/linux-x64/c1c08d4bc39acf595a956a93846b9cd257d466af/bin/remote-cli:/home/codespace/.local/bin:/usr/local/rubies/current/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/share/rbenv/shims:/usr/local/share/rbenv/bin:/usr/local/rubies/current/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/share/nvm/versions/node/v24.22.2/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/home/codespace/.vscode-remote/data/User/globalStorage/github.copilot-chat/debugCommand:/vscode/bin/linux-x64/c1c08d4bc39acf595a956a93846b9cd257d466af/bin/copilot-shim
+++ PATH=/tmp/marketpulse-final.AiUhWK/MarketPulse/.venv/bin:/vscode/bin/linux-x64/c1c08d4bc39acf595a956a93846b9cd257d466af/bin/remote-cli:/home/codespace/.local/bin:/usr/local/rubies/current/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/share/rbenv/shims:/usr/local/share/rbenv/bin:/usr/local/rubies/current/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/share/nvm/versions/node/v24.22.2/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/home/codespace/.vscode-remote/data/User/globalStorage/github.copilot-chat/debugCommand:/vscode/bin/linux-x64/c1c08d4bc39acf595a956a93846b9cd257d466af/bin/copilot-shim
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=.venv
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1='\[]633;A\]`export XIT=$? \
+        && [ ! -z "${GITHUB_USER:-}" ] && echo -n "\[\033[0;32m\]@${GITHUB_USER:-} " || echo -n "\[\033[0;32m\]\u " \
+        && [ "$XIT" -ne "0" ] && echo -n "\[\033[1;31m\]➜" || echo -n "\[\033[0m\]➜"` \[\033[1;34m\]\w `\
+        if [ "$(git config --get devcontainers-theme.hide-status 2>/dev/null)" != 1 ] && [ "$(git config --get codespaces-theme.hide-status 2>/dev/null)" != 1 ]; then \
+            export BRANCH="$(git --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git --no-optional-locks rev-parse --short HEAD 2>/dev/null)"; \
+            if [ "${BRANCH:-}" != "" ]; then \
+                echo -n "\[\033[0;36m\](\[\033[1;31m\]${BRANCH:-}" \
+                && if [ "$(git config --get devcontainers-theme.show-dirty 2>/dev/null)" = 1 ] && \
+                    git --no-optional-locks ls-files --error-unmatch -m --directory --no-empty-directory -o --exclude-standard ":/*" > /dev/null 2>&1; then \
+                        echo -n " \[\033[1;33m\]✗"; \
+                fi \
+                && echo -n "\[\033[0;36m\]) "; \
+            fi; \
+        fi`\[\033[0m\]$ \[]633;B\]'
+++ PS1='(.venv) \[]633;A\]`export XIT=$? \
+        && [ ! -z "${GITHUB_USER:-}" ] && echo -n "\[\033[0;32m\]@${GITHUB_USER:-} " || echo -n "\[\033[0;32m\]\u " \
+        && [ "$XIT" -ne "0" ] && echo -n "\[\033[1;31m\]➜" || echo -n "\[\033[0m\]➜"` \[\033[1;34m\]\w `\
+        if [ "$(git config --get devcontainers-theme.hide-status 2>/dev/null)" != 1 ] && [ "$(git config --get codespaces-theme.hide-status 2>/dev/null)" != 1 ]; then \
+            export BRANCH="$(git --no-optional-locks symbolic-ref --short HEAD 2>/dev/null || git --no-optional-locks rev-parse --short HEAD 2>/dev/null)"; \
+            if [ "${BRANCH:-}" != "" ]; then \
+                echo -n "\[\033[0;36m\](\[\033[1;31m\]${BRANCH:-}" \
+                && if [ "$(git config --get devcontainers-theme.show-dirty 2>/dev/null)" = 1 ] && \
+                    git --no-optional-locks ls-files --error-unmatch -m --directory --no-empty-directory -o --exclude-standard ":/*" > /dev/null 2>&1; then \
+                        echo -n " \[\033[1;33m\]✗"; \
+                fi \
+                && echo -n "\[\033[0;36m\]) "; \
+            fi; \
+        fi`\[\033[0m\]$ \[]633;B\]'
+++ export PS1
+++ hash -r
++ python -m pip install -r requirements.txt
+Collecting numpy (from -r requirements.txt (line 3))
+  Using cached numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting yfinance (from -r requirements.txt (line 6))
+  Using cached yfinance-1.8.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pandas (from -r requirements.txt (line 7))
+  Using cached pandas-3.1.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting dash (from -r requirements.txt (line 10))
+  Using cached dash-4.5.2-py3-none-any.whl.metadata (11 kB)
+Collecting plotly (from -r requirements.txt (line 11))
+  Using cached plotly-7.2.0-py3-none-any.whl.metadata (9.2 kB)
+Collecting beautifulsoup4>=4.11.1 (from yfinance->-r requirements.txt (line 6))
+  Using cached beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting curl_cffi>=0.17 (from yfinance->-r requirements.txt (line 6))
+  Using cached curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (18 kB)
+Collecting lxml>=4.9.0 (from yfinance->-r requirements.txt (line 6))
+  Using cached lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting peewee>=3.16.2 (from yfinance->-r requirements.txt (line 6))
+  Using cached peewee-4.5.3-py3-none-any.whl.metadata (10 kB)
+Collecting platformdirs>=2.0.0 (from yfinance->-r requirements.txt (line 6))
+  Using cached platformdirs-4.14.10-py3-none-any.whl.metadata (5.7 kB)
+Collecting protobuf>=3.19.0 (from yfinance->-r requirements.txt (line 6))
+  Using cached protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+Collecting pytz>=2022.5 (from yfinance->-r requirements.txt (line 6))
+  Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting requests>=2.31 (from yfinance->-r requirements.txt (line 6))
+  Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting websockets>=13.0 (from yfinance->-r requirements.txt (line 6))
+  Using cached websockets-17.4-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+Collecting python-dateutil>=2.9.0 (from pandas->-r requirements.txt (line 7))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting Flask<3.2,>=1.0.4 (from dash->-r requirements.txt (line 10))
+  Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting Werkzeug<3.2 (from dash->-r requirements.txt (line 10))
+  Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting importlib-metadata (from dash->-r requirements.txt (line 10))
+  Using cached importlib_metadata-10.2.0-py3-none-any.whl.metadata (4.6 kB)
+Collecting typing_extensions>=4.1.1 (from dash->-r requirements.txt (line 10))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting retrying (from dash->-r requirements.txt (line 10))
+  Using cached retrying-1.4.2-py3-none-any.whl.metadata (5.5 kB)
+Collecting nest-asyncio (from dash->-r requirements.txt (line 10))
+  Using cached nest_asyncio-1.6.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting setuptools (from dash->-r requirements.txt (line 10))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting janus>=1.0.0 (from dash->-r requirements.txt (line 10))
+  Using cached janus-2.1.1-py3-none-any.whl.metadata (5.2 kB)
+Collecting pydantic>=2.10 (from dash->-r requirements.txt (line 10))
+  Using cached pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting comm (from dash->-r requirements.txt (line 10))
+  Using cached comm-0.2.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting blinker>=1.9.0 (from Flask<3.2,>=1.0.4->dash->-r requirements.txt (line 10))
+  Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=8.1.3 (from Flask<3.2,>=1.0.4->dash->-r requirements.txt (line 10))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask<3.2,>=1.0.4->dash->-r requirements.txt (line 10))
+  Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from Flask<3.2,>=1.0.4->dash->-r requirements.txt (line 10))
+  Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask<3.2,>=1.0.4->dash->-r requirements.txt (line 10))
+  Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting narwhals>=1.15.1 (from plotly->-r requirements.txt (line 11))
+  Using cached narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting packaging (from plotly->-r requirements.txt (line 11))
+  Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4>=4.11.1->yfinance->-r requirements.txt (line 6))
+  Using cached soupsieve-4.1.4-py3-none-any.whl.metadata (4.4 kB)
+Collecting cffi>=2.1.1 (from curl_cffi>=0.17->yfinance->-r requirements.txt (line 6))
+  Using cached cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting certifi>=2026.10.19 (from curl_cffi>=0.17->yfinance->-r requirements.txt (line 6))
+  Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting pycparser (from cffi>=2.1.1->curl_cffi>=0.17->yfinance->-r requirements.txt (line 6))
+  Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.10->dash->-r requirements.txt (line 10))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.10->dash->-r requirements.txt (line 10))
+  Using cached pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic>=2.10->dash->-r requirements.txt (line 10))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas->-r requirements.txt (line 7))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests>=2.31->yfinance->-r requirements.txt (line 6))
+  Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests>=2.31->yfinance->-r requirements.txt (line 6))
+  Using cached idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests>=2.31->yfinance->-r requirements.txt (line 6))
+  Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting zipp>=3.20 (from importlib-metadata->dash->-r requirements.txt (line 10))
+  Using cached zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+Collecting lazy-importer>=0.1 (from importlib-metadata->dash->-r requirements.txt (line 10))
+  Using cached lazy_importer-0.1.0-py3-none-any.whl.metadata (7.3 kB)
+Using cached numpy-2.5.5-cp314-cp314-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+Using cached yfinance-1.8.0-py3-none-any.whl (158 kB)
+Using cached pandas-3.1.2-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+Using cached dash-4.5.2-py3-none-any.whl (9.4 MB)
+Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Using cached plotly-7.2.0-py3-none-any.whl (9.7 MB)
+Using cached beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (13.7 MB)
+Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+Using cached cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Using cached janus-2.1.1-py3-none-any.whl (12 kB)
+Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+Using cached lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+Using cached narwhals-2.31.0-py3-none-any.whl (510 kB)
+Using cached peewee-4.5.3-py3-none-any.whl (194 kB)
+Using cached platformdirs-4.14.10-py3-none-any.whl (94 kB)
+Using cached protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+Using cached pydantic-2.14.4-py3-none-any.whl (494 kB)
+Using cached pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Using cached idna-3.21-py3-none-any.whl (69 kB)
+Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+Using cached soupsieve-4.1.4-py3-none-any.whl (62 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached websockets-17.4-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+Using cached comm-0.2.3-py3-none-any.whl (7.3 kB)
+Using cached importlib_metadata-10.2.0-py3-none-any.whl (34 kB)
+Using cached lazy_importer-0.1.0-py3-none-any.whl (12 kB)
+Using cached zipp-4.1.2-py3-none-any.whl (10 kB)
+Using cached nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Using cached packaging-26.4-py3-none-any.whl (140 kB)
+Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+Using cached retrying-1.4.2-py3-none-any.whl (10 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: pytz, zipp, websockets, urllib3, tzdata, typing_extensions, soupsieve, setuptools, retrying, pycparser, protobuf, platformdirs, peewee, packaging, numpy, nest-asyncio, narwhals, markupsafe, lxml, lazy-importer, janus, itsdangerous, idna, comm, click, charset_normalizer, certifi, blinker, annotated-types, Werkzeug, typing-inspection, requests, python-dateutil, pydantic-core, plotly, jinja2, importlib-metadata, cffi, beautifulsoup4, pydantic, pandas, Flask, curl_cffi, yfinance, dash
+
+Successfully installed Flask-3.1.3 Werkzeug-3.1.9 annotated-types-0.8.0 beautifulsoup4-4.15.0 blinker-1.9.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 comm-0.2.3 curl_cffi-0.17.1 dash-4.5.2 idna-3.21 importlib-metadata-10.2.0 itsdangerous-2.2.0 janus-2.1.1 jinja2-3.1.6 lazy-importer-0.1.0 lxml-6.2.1 markupsafe-3.0.4 narwhals-2.31.0 nest-asyncio-1.6.0 numpy-2.5.5 packaging-26.4 pandas-3.1.2 peewee-4.5.3 platformdirs-4.14.10 plotly-7.2.0 protobuf-7.37.0 pycparser-3.12 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 pytz-2026.6 requests-2.34.2 retrying-1.4.2 setuptools-84.2.1 soupsieve-4.1.4 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 websockets-17.4 yfinance-1.8.0 zipp-4.1.2
+
+[notice] A new release of pip is available: 25.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ python -m pip check
+No broken requirements found.
++ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage
+
+Access mode
+APPROVED_SAMPLE
+
+Market configuration
+Instrument : AAPL - Apple Inc.
+Benchmark  : SP500 - S&P 500
+Period     : 1 month
+Interval   : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+Period return : 6.48%
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+Period return : 2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100
+AAPL : 100.00 -> 106.48
+SP500 : 100.00 -> 102.15
++ python -u src/dashboard.py
+Dash is running on http://0.0.0.0:8050/
+
+ * Serving Flask app 'dashboard'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8050
+ * Running on http://10.0.2.72:8050
+[33mPress CTRL+C to quit[0m
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/deps/polyfill@7.v4_5_2m1796906006.12.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/deps/react-dom@18.v4_5_2m1796906006.3.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/deps/prop-types@15.v4_5_2m1796906006.8.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/dcc/dash_core_components.v4_5_5m1796906006.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/dash-renderer/build/react-shim.v4_5_2m1796906006.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/deps/react@18.v4_5_2m1796906006.3.1.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/dash_table/bundle.v7_5_5m1796906006.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/dcc/dash_core_components-shared.v4_5_5m1796906006.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/html/dash_html_components.v4_5_5m1796906006.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:40] "GET /_dash-component-suites/dash/dash-renderer/build/dash_renderer.v4_5_2m1796906006.min.js HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:41] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:41] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:33:41] "[36mGET /_dash-component-suites/dash/dcc/async-datepicker.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [10/Dec/2026 12:33:41] "[36mGET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1[0m" 304 -
+127.0.0.1 - - [10/Dec/2026 12:33:41] "[36mGET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1[0m" 304 -
