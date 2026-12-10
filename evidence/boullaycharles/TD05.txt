@@ -1,0 +1,129 @@
+origin  https://github.com/eminboghos/G06-T04 (fetch)
+origin  https://github.com/eminboghos/G06-T04 (push)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (fetch)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (push)
+  origin/HEAD -> origin/main
+  origin/boullaycharles
+  origin/docs/bloomberg-mapping
+  origin/elsa-bouadjio
+  origin/eminboghos
+  origin/evidence/boullaycharles-reorganisation
+  origin/evidence/boullaycharles-td06-td09
+  origin/evidence/boullaycharles-td10
+  origin/evidence/checkpoint-b/elsa-bouadjio
+  origin/feature/analytics
+  origin/feature/bloomberg-provider
+  origin/feature/market-comparison
+  origin/feature/market-summary-dates
+  origin/feature/td10-boullaycharles
+  origin/feature/yahoo-provider
+  origin/feature/yahooh-provider
+  origin/lucas-hoareau
+  origin/main
+  origin/tonprenom
+(END)
+
+
+origin  https://github.com/eminboghos/G06-T04 (fetch)
+origin  https://github.com/eminboghos/G06-T04 (push)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (fetch)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (push)
+  origin/HEAD -> origin/main
+  origin/boullaycharles
+  origin/docs/bloomberg-mapping
+  origin/elsa-bouadjio
+  origin/eminboghos
+  origin/evidence/boullaycharles-reorganisation
+  origin/evidence/boullaycharles-td06-td09
+  origin/evidence/boullaycharles-td10
+  origin/evidence/checkpoint-b/elsa-bouadjio
+  origin/feature/analytics
+  origin/feature/bloomberg-provider
+  origin/feature/market-comparison
+  origin/feature/market-summary-dates
+  origin/feature/td10-boullaycharles
+  origin/feature/yahoo-provider
+  origin/feature/yahooh-provider
+  origin/lucas-hoareau
+  origin/main
+  origin/tonprenom
+8b9c6cb (HEAD -> evidence/boullaycharles-td01-td05, origin/main, origin/HEAD, main) Merge pull request #8 from eminboghos/evidence/boullaycharles-reorganisation
+7fbdf63 (origin/evidence/boullaycharles-reorganisation, evidence/boullaycharles-reorganisation) refactor: reorganize Charles Boullay evidence and checkpoints
+c3baf89 Update TD06.txt with code review details
+cd9310b Update TD06.txt by removing cross-review section
+49aab29 Merge pull request #7 from eminboghos/evidence/boullaycharles-td10
+6d1c882 (origin/evidence/boullaycharles-td10, evidence/boullaycharles-td10) docs: add Charles Boullay's TD10 Bloomberg execution trace
+c0a3ccf Merge pull request #5 from eminboghos/evidence/boullaycharles-td06-td09
+5db1cdd (origin/evidence/boullaycharles-td06-td09, evidence/boullaycharles-td06-td09) docs: add TD06-TD09 reports and checkpoint B evidence
+cb3e92b Merge pull request #4 from eminboghos/docs/bloomberg-mapping
+04ea3a6 (origin/docs/bloomberg-mapping) docs: map Bloomberg stage to MarketPulse
+commit 5243765bb53f55619edf955f5377323fec12d9b3 (feature/display-market-metadata)
+Merge: 26a087e 55831cb
+Author: Tinmoiroine <159015895+Tinmoiroine@users.noreply.github.com>
+Date:   Fri Nov 27 16:07:56 2026 +0100
+
+    Merge pull request #3 from eminboghos/feature/market-summary-dates
+    
+    feat: add reusable market summary and observation dates
+
+ evidence/checkpoint-a/Tinmoiroine/01_terminal_python.png | Bin 0 -> 57420 bytes
+ evidence/checkpoint-a/Tinmoiroine/02_git_status_log.png  | Bin 0 -> 56630 bytes
+ evidence/checkpoint-a/Tinmoiroine/03_branch_merge.png    | Bin 0 -> 70872 bytes
+ evidence/checkpoint-a/Tinmoiroine/README.md              |  29 +++++++++++++++++++++++++++++
+ src/main.py                                              |  53 +++++++++++++++++++++++++++++++++++++++--------------
+ 5 files changed, 68 insertions(+), 14 deletions(-)
+(END)
+
+
+
+Sortie finale console après sortie des éditeurs nano : 
+origin  https://github.com/eminboghos/G06-T04 (fetch)
+origin  https://github.com/eminboghos/G06-T04 (push)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (fetch)
+upstream        https://github.com/tawounfouet/esilv-marketpulse-starter.git (push)
+  origin/HEAD -> origin/main
+  origin/boullaycharles
+  origin/docs/bloomberg-mapping
+  origin/elsa-bouadjio
+  origin/eminboghos
+  origin/evidence/boullaycharles-reorganisation
+  origin/evidence/boullaycharles-td06-td09
+  origin/evidence/boullaycharles-td10
+  origin/evidence/checkpoint-b/elsa-bouadjio
+  origin/feature/analytics
+  origin/feature/bloomberg-provider
+  origin/feature/market-comparison
+  origin/feature/market-summary-dates
+  origin/feature/td10-boullaycharles
+  origin/feature/yahoo-provider
+  origin/feature/yahooh-provider
+  origin/lucas-hoareau
+  origin/main
+  origin/tonprenom
+8b9c6cb (HEAD -> evidence/boullaycharles-td01-td05, origin/main, origin/HEAD, main) Merge pull request #8 from eminboghos/evidence/boullaycharles-reorganisation
+7fbdf63 (origin/evidence/boullaycharles-reorganisation, evidence/boullaycharles-reorganisation) refactor: reorganize Charles Boullay evidence and checkpoints
+c3baf89 Update TD06.txt with code review details
+cd9310b Update TD06.txt by removing cross-review section
+49aab29 Merge pull request #7 from eminboghos/evidence/boullaycharles-td10
+6d1c882 (origin/evidence/boullaycharles-td10, evidence/boullaycharles-td10) docs: add Charles Boullay's TD10 Bloomberg execution trace
+c0a3ccf Merge pull request #5 from eminboghos/evidence/boullaycharles-td06-td09
+5db1cdd (origin/evidence/boullaycharles-td06-td09, evidence/boullaycharles-td06-td09) docs: add TD06-TD09 reports and checkpoint B evidence
+cb3e92b Merge pull request #4 from eminboghos/docs/bloomberg-mapping
+04ea3a6 (origin/docs/bloomberg-mapping) docs: map Bloomberg stage to MarketPulse
+commit 5243765bb53f55619edf955f5377323fec12d9b3 (feature/display-market-metadata)
+Merge: 26a087e 55831cb
+Author: Tinmoiroine <159015895+Tinmoiroine@users.noreply.github.com>
+Date:   Fri Nov 27 16:07:56 2026 +0100
+
+    Merge pull request #3 from eminboghos/feature/market-summary-dates
+    
+    feat: add reusable market summary and observation dates
+
+ evidence/checkpoint-a/Tinmoiroine/01_terminal_python.png | Bin 0 -> 57420 bytes
+ evidence/checkpoint-a/Tinmoiroine/02_git_status_log.png  | Bin 0 -> 56630 bytes
+ evidence/checkpoint-a/Tinmoiroine/03_branch_merge.png    | Bin 0 -> 70872 bytes
+ evidence/checkpoint-a/Tinmoiroine/README.md              |  29 +++++++++++++++++++++++++++++
+ src/main.py                                              |  53 +++++++++++++++++++++++++++++++++++++++--------------
+ 5 files changed, 68 insertions(+), 14 deletions(-)
+@Tinmoiroine ➜ /workspaces/G06-T04 (evidence/boullaycharles-td01-td05) $ 
+
