@@ -1,0 +1,107 @@
+]633;E;echo "TD11 - Dash Dashboard";81f0cdfc-4137-4087-9b27-b73400808fe4]633;CTD11 - Dash Dashboard
+Charles Boullay - @Tinmoiroine - G06-T04
+
+++ __vsc_preexec_only -x
+++ '[' 1 = 0 ']'
++ git branch --show-current
+feature/dash-dashboard
+++ __vsc_preexec_only --show-current
+++ '[' 1 = 0 ']'
++ python --version
+Python 3.14.2
+++ __vsc_preexec_only --version
+++ '[' 1 = 0 ']'
++ cat requirements.txt
+# External dependencies will be added progressively during the labs.
+# TD01/TD02 intentionally use only the Python standard library.
+numpy
+# MarketPulse - External dependencies
+
+yfinance
+pandas
+dash
+plotly++ __vsc_preexec_only requirements.txt
+++ '[' 1 = 0 ']'
++ python -m pip show dash
+Name: dash
+Version: 4.5.2
+Summary: A Python framework for building reactive web-apps. Developed by Plotly.
+Home-page: https://plotly.com/dash
+Author: Chris Parmer
+Author-email: chris@plotly.com
+License: MIT
+Location: /usr/local/python/3.14.2/lib/python3.14/site-packages
+Requires: comm, Flask, importlib-metadata, janus, nest-asyncio, plotly, pydantic, requests, retrying, setuptools, typing_extensions, Werkzeug
+Required-by: 
+++ __vsc_preexec_only dash
+++ '[' 1 = 0 ']'
++ python -m pip show plotly
+Name: plotly
+Version: 7.2.0
+Summary: An open-source interactive data visualization library for Python
+Home-page: https://plotly.com/python/
+Author: 
+Author-email: Chris P <chris@plot.ly>
+License-Expression: MIT
+Location: /usr/local/python/3.14.2/lib/python3.14/site-packages
+Requires: narwhals, packaging
+Required-by: dash
+++ __vsc_preexec_only plotly
+++ '[' 1 = 0 ']'
++ python src/main.py
+=== MarketPulse ===
+
+Provider
+Bloomberg stage
+
+Access mode
+APPROVED_SAMPLE
+
+Market configuration
+Instrument : AAPL - Apple Inc.
+Benchmark  : SP500 - S&P 500
+Period     : 1 month
+Interval   : Daily
+
+Instrument
+AAPL - Apple Inc.
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 250.00 USD
+Last close   : 266.20 USD
+Period return : 6.48%
+
+Benchmark
+SP500 - S&P 500
+Observations : 21
+First date   : 2026-09-01
+Last date    : 2026-09-30
+First close  : 6600.00
+Last close   : 6742.00
+Period return : 2.15%
+
+Relative performance
+AAPL vs SP500 : +4.33 percentage points
+
+Base 100
+AAPL : 100.00 -> 106.48
+SP500 : 100.00 -> 102.15
+++ __vsc_preexec_only src/main.py
+++ '[' 1 = 0 ']'
++ set +x
+Dash is running on http://0.0.0.0:8050/
+
+ * Serving Flask app 'dashboard'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:8050
+ * Running on http://10.0.2.72:8050
+Press CTRL+C to quit
+127.0.0.1 - - [10/Dec/2026 12:02:44] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:02:45] "GET /_dash-dependencies HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:02:45] "GET /_dash-layout HTTP/1.1" 200 -
+127.0.0.1 - - [10/Dec/2026 12:02:45] "GET /_dash-component-suites/plotly/package_data/plotly.min.js HTTP/1.1" 304 -
+127.0.0.1 - - [10/Dec/2026 12:02:45] "GET /_dash-component-suites/dash/dcc/async-datepicker.js HTTP/1.1" 304 -
+127.0.0.1 - - [10/Dec/2026 12:02:45] "GET /_dash-component-suites/dash/dcc/async-graph.js HTTP/1.1" 304 -
