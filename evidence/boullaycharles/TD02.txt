@@ -35,8 +35,6 @@ Pull request : https://github.com/eminboghos/G06-T04/pull/3
 
 Validation : python src/main.py
 
-Preuve : 01_terminal_python.png — Checkpoint A.
-
 Sortie de Console : 
 {
   "instrument": {
